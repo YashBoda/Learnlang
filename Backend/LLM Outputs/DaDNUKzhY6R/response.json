@@ -1,0 +1,212 @@
+{
+    "video": {
+        "language": "Kannada",
+        "duration": 23.5
+    },
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 5.8,
+            "local": {
+                "script": "ಬೆಂಗಳೂರನ್ನು ಕನಸಿಗೆ ಅಡಿಪಾಯ ಹಾಕಿದ ಮಹನೀಯ ನಾಡಪ್ರಭು ಕೆಂಪೇಗೌಡ.",
+                "romanized": "Beṅgaḷūranu kanasige aḍipāya hākida mahanīya nāḍaprabhu Kempēgauḍa."
+            },
+            "english": "The great Nadaprabhu Kempegowda, who laid the foundation for the dream of Bengaluru.",
+            "words": [
+                {
+                    "local": "ಬೆಂಗಳೂರನ್ನು",
+                    "romanized": "Beṅgaḷūranu",
+                    "english": "Bengaluru"
+                },
+                {
+                    "local": "ಕನಸಿಗೆ",
+                    "romanized": "kanasige",
+                    "english": "for the dream"
+                },
+                {
+                    "local": "ಅಡಿಪಾಯ",
+                    "romanized": "aḍipāya",
+                    "english": "foundation"
+                },
+                {
+                    "local": "ಹಾಕಿದ",
+                    "romanized": "hākida",
+                    "english": "laid"
+                },
+                {
+                    "local": "ಮಹನೀಯ",
+                    "romanized": "mahanīya",
+                    "english": "great man"
+                },
+                {
+                    "local": "ನಾಡಪ್ರಭು",
+                    "romanized": "nāḍaprabhu",
+                    "english": "Nadaprabhu"
+                },
+                {
+                    "local": "ಕೆಂಪೇಗೌಡ",
+                    "romanized": "Kempēgauḍa",
+                    "english": "Kempegowda"
+                }
+            ]
+        },
+        {
+            "start": 6.0,
+            "end": 12.8,
+            "local": {
+                "script": "ಕೆರೆಗಳ ನಿರ್ಮಾಣ, ನಗರ ಯೋಜನೆ ಮತ್ತು ಬೆಂಗಳೂರಿನ ಮೂಲ ವಿನ್ಯಾಸವನ್ನೇ ರೂಪಿಸಿದ ದೃಷ್ಟಿವಂತ.",
+                "romanized": "Keregaḷa nirmāṇa, nagara yōjane mattu Beṅgaḷūrina mūla vinyāsavannē rūpisida dr̥ṣṭivanta."
+            },
+            "english": "A visionary who shaped the construction of lakes, city planning, and the very original design of Bengaluru.",
+            "words": [
+                {
+                    "local": "ಕೆರೆಗಳ",
+                    "romanized": "Keregaḷa",
+                    "english": "of lakes"
+                },
+                {
+                    "local": "ನಿರ್ಮಾಣ",
+                    "romanized": "nirmāṇa",
+                    "english": "construction"
+                },
+                {
+                    "local": "ನಗರ",
+                    "romanized": "nagara",
+                    "english": "city"
+                },
+                {
+                    "local": "ಯೋಜನೆ",
+                    "romanized": "yōjane",
+                    "english": "planning"
+                },
+                {
+                    "local": "ಮತ್ತು",
+                    "romanized": "mattu",
+                    "english": "and"
+                },
+                {
+                    "local": "ಬೆಂಗಳೂರಿನ",
+                    "romanized": "Beṅgaḷūrina",
+                    "english": "of Bengaluru"
+                },
+                {
+                    "local": "ಮೂಲ",
+                    "romanized": "mūla",
+                    "english": "original"
+                },
+                {
+                    "local": "ವಿನ್ಯಾಸವನ್ನೇ",
+                    "romanized": "vinyāsavannē",
+                    "english": "design itself"
+                },
+                {
+                    "local": "ರೂಪಿಸಿದ",
+                    "romanized": "rūpisida",
+                    "english": "shaped"
+                },
+                {
+                    "local": "ದೃಷ್ಟಿವಂತ",
+                    "romanized": "dr̥ṣṭivanta",
+                    "english": "visionary"
+                }
+            ]
+        },
+        {
+            "start": 13.0,
+            "end": 18.8,
+            "local": {
+                "script": "ಇಂದು ನಾವು ಕಾಣುವ ಬೆಂಗಳೂರಿನ ಪ್ರತಿಯೊಂದು ಹೆಜ್ಜೆಯಲ್ಲೂ ಕೆಂಪೇಗೌಡರ ಕನಸು ಜೀವಂತವಾಗಿದೆ.",
+                "romanized": "Indu nāvu kāṇuva Beṅgaḷūrina pratiyondu hejjeyallū Kempēgauḍara kanasu jīvantavāgide."
+            },
+            "english": "Kempegowda's dream is alive in every step of the Bengaluru we see today.",
+            "words": [
+                {
+                    "local": "ಇಂದು",
+                    "romanized": "Indu",
+                    "english": "today"
+                },
+                {
+                    "local": "ನಾವು",
+                    "romanized": "nāvu",
+                    "english": "we"
+                },
+                {
+                    "local": "ಕಾಣುವ",
+                    "romanized": "kāṇuva",
+                    "english": "see"
+                },
+                {
+                    "local": "ಬೆಂಗಳೂರಿನ",
+                    "romanized": "Beṅgaḷūrina",
+                    "english": "of Bengaluru"
+                },
+                {
+                    "local": "ಪ್ರತಿಯೊಂದು",
+                    "romanized": "pratiyondu",
+                    "english": "every"
+                },
+                {
+                    "local": "ಹೆಜ್ಜೆಯಲ್ಲೂ",
+                    "romanized": "hejjeyallū",
+                    "english": "in every step"
+                },
+                {
+                    "local": "ಕೆಂಪೇಗೌಡರ",
+                    "romanized": "Kempēgauḍara",
+                    "english": "Kempegowda's"
+                },
+                {
+                    "local": "ಕನಸು",
+                    "romanized": "kanasu",
+                    "english": "dream"
+                },
+                {
+                    "local": "ಜೀವಂತವಾಗಿದೆ",
+                    "romanized": "jīvantavāgide",
+                    "english": "is alive"
+                }
+            ]
+        },
+        {
+            "start": 19.0,
+            "end": 22.8,
+            "local": {
+                "script": "ಅಂತಹ ಮಹಾನ್ ನಾಯಕನಿಗೆ ನಮ್ಮ ಗೌರವಪೂರ್ವಕ ನಮನ.",
+                "romanized": "Antaha mahān nāyakanige namma gauravapūrvaka namana."
+            },
+            "english": "Our respectful salutations to such a great leader.",
+            "words": [
+                {
+                    "local": "ಅಂತಹ",
+                    "romanized": "Antaha",
+                    "english": "such"
+                },
+                {
+                    "local": "ಮಹಾನ್",
+                    "romanized": "mahān",
+                    "english": "great"
+                },
+                {
+                    "local": "ನಾಯಕನಿಗೆ",
+                    "romanized": "nāyakanige",
+                    "english": "to the leader"
+                },
+                {
+                    "local": "ನಮ್ಮ",
+                    "romanized": "namma",
+                    "english": "our"
+                },
+                {
+                    "local": "ಗೌರವಪೂರ್ವಕ",
+                    "romanized": "gauravapūrvaka",
+                    "english": "respectful"
+                },
+                {
+                    "local": "ನಮನ",
+                    "romanized": "namana",
+                    "english": "salutations"
+                }
+            ]
+        }
+    ]
+}

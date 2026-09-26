@@ -1,0 +1,19 @@
+from fastapi import FastAPI
+
+from app.api.video_routes import router as video_router
+
+
+app = FastAPI(
+    title="Local Language Learning API",
+)
+
+
+app.include_router(video_router)
+
+
+@app.get("/health")
+def health():
+
+    return {
+        "status": "ok"
+    }

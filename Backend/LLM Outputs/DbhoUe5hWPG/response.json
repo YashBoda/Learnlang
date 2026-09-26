@@ -1,0 +1,475 @@
+{
+    "video": {
+        "language": "Kannada",
+        "duration": 54.0
+    },
+    "segments": [
+        {
+            "start": 3.2,
+            "end": 4.0,
+            "local": {
+                "script": "ಶಿವಮೊಗ್ಗ",
+                "romanized": "Śivamogga"
+            },
+            "english": "Shivamogga",
+            "words": [
+                {
+                    "local": "ಶಿವಮೊಗ್ಗ",
+                    "romanized": "Śivamogga",
+                    "english": "Shivamogga"
+                }
+            ]
+        },
+        {
+            "start": 4.8,
+            "end": 11.5,
+            "local": {
+                "script": "ಪ್ರಕೃತಿ ತನ್ನ ಅತ್ಯಂತ ಸುಂದರ ರೂಪವನ್ನು ಭೂಮಿಯ ಮೇಲೆ ಚಿತ್ರಿಸಿದರೆ ಅದು ಬಹುಶಃ ಇಲ್ಲೇ ಇರಬಹುದು.",
+                "romanized": "Prakr̥ti tanna atyanta sundara rūpavan'nu bhūmiya mēle citrisidare adu bahuśaḥ illē irabahudu."
+            },
+            "english": "If nature were to paint its most beautiful form on earth, it would probably be here.",
+            "words": [
+                {
+                    "local": "ಪ್ರಕೃತಿ",
+                    "romanized": "Prakr̥ti",
+                    "english": "nature"
+                },
+                {
+                    "local": "ತನ್ನ",
+                    "romanized": "tanna",
+                    "english": "its"
+                },
+                {
+                    "local": "ಅತ್ಯಂತ",
+                    "romanized": "atyanta",
+                    "english": "most"
+                },
+                {
+                    "local": "ಸುಂದರ",
+                    "romanized": "sundara",
+                    "english": "beautiful"
+                },
+                {
+                    "local": "ರೂಪವನ್ನು",
+                    "romanized": "rūpavan'nu",
+                    "english": "form"
+                },
+                {
+                    "local": "ಭೂಮಿಯ",
+                    "romanized": "bhūmiya",
+                    "english": "earth's"
+                },
+                {
+                    "local": "ಮೇಲೆ",
+                    "romanized": "mēle",
+                    "english": "on"
+                },
+                {
+                    "local": "ಚಿತ್ರಿಸಿದರೆ",
+                    "romanized": "citrisidare",
+                    "english": "if painted"
+                },
+                {
+                    "local": "ಅದು",
+                    "romanized": "adu",
+                    "english": "it"
+                },
+                {
+                    "local": "ಬಹುಶಃ",
+                    "romanized": "bahuśaḥ",
+                    "english": "probably"
+                },
+                {
+                    "local": "ಇಲ್ಲೇ",
+                    "romanized": "illē",
+                    "english": "here"
+                },
+                {
+                    "local": "ಇರಬಹುದು",
+                    "romanized": "irabahudu",
+                    "english": "could be"
+                }
+            ]
+        },
+        {
+            "start": 11.8,
+            "end": 20.5,
+            "local": {
+                "script": "ಈ ನೆಲವನ್ನು ಪ್ರಕೃತಿ ಅಲಂಕರಿಸಿದರೆ ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು ಅವರಂತಹ ಮಹನೀಯರು ಅದರ ಸೌಂದರ್ಯವನ್ನು ಕನ್ನಡ ಸಾಹಿತ್ಯದಲ್ಲಿ ಚಿರಸ್ಥಾಯಿಗೊಳಿಸಿದ್ದಾರೆ.",
+                "romanized": "Ī nelavan'nu prakr̥ti alaṅkarisidare rāṣṭrakavi Kuvempu avarantaha mahanīyaru adara saundaryavan'nu kannaḍa sāhityadalli cirasthāyigōḷisiddāre."
+            },
+            "english": "If nature has adorned this land, great people like Rashtrakavi Kuvempu have immortalized its beauty in Kannada literature.",
+            "words": [
+                {
+                    "local": "ಈ",
+                    "romanized": "Ī",
+                    "english": "this"
+                },
+                {
+                    "local": "ನೆಲವನ್ನು",
+                    "romanized": "nelavan'nu",
+                    "english": "land"
+                },
+                {
+                    "local": "ಪ್ರಕೃತಿ",
+                    "romanized": "prakr̥ti",
+                    "english": "nature"
+                },
+                {
+                    "local": "ಅಲಂಕರಿಸಿದರೆ",
+                    "romanized": "alaṅkarisidare",
+                    "english": "if adorned"
+                },
+                {
+                    "local": "ರಾಷ್ಟ್ರಕವಿ",
+                    "romanized": "rāṣṭrakavi",
+                    "english": "national poet"
+                },
+                {
+                    "local": "ಕುವೆಂಪು",
+                    "romanized": "Kuvempu",
+                    "english": "Kuvempu"
+                },
+                {
+                    "local": "ಅವರಂತಹ",
+                    "romanized": "avarantaha",
+                    "english": "like them"
+                },
+                {
+                    "local": "ಮಹನೀಯರು",
+                    "romanized": "mahanīyaru",
+                    "english": "great people"
+                },
+                {
+                    "local": "ಅದರ",
+                    "romanized": "adara",
+                    "english": "its"
+                },
+                {
+                    "local": "ಸೌಂದರ್ಯವನ್ನು",
+                    "romanized": "saundaryavan'nu",
+                    "english": "beauty"
+                },
+                {
+                    "local": "ಕನ್ನಡ",
+                    "romanized": "kannaḍa",
+                    "english": "Kannada"
+                },
+                {
+                    "local": "ಸಾಹಿತ್ಯದಲ್ಲಿ",
+                    "romanized": "sāhityadalli",
+                    "english": "in literature"
+                },
+                {
+                    "local": "ಚಿರಸ್ಥಾಯಿಗೊಳಿಸಿದ್ದಾರೆ",
+                    "romanized": "cirasthāyigōḷisiddāre",
+                    "english": "have immortalized"
+                }
+            ]
+        },
+        {
+            "start": 20.8,
+            "end": 29.5,
+            "local": {
+                "script": "ಹಾಗೆ ಇತಿಹಾಸದ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿದರೆ ಕದಂಬರು, ಚಾಲುಕ್ಯರು, ಹೊಯ್ಸಳರು, ಕೆಲದಿ ನಾಯಕರ ಹೆಜ್ಜೆ ಗುರುತುಗಳು ಇಂದಿಗೂ ಅಳಿಯದೆ ಉಳಿದಿವೆ.",
+                "romanized": "Hāge itihāsada puṭagaḷannu tirugisidare Kadambaru, Cālukyaru, Hoysaḷaru, Keladi nāyakara hejje gurutugaḷu indigū aḷiyade uḷidive."
+            },
+            "english": "Similarly, if you turn the pages of history, the footprints of the Kadambas, Chalukyas, Hoysalas, and Keladi Nayakas remain intact even today.",
+            "words": [
+                {
+                    "local": "ಹಾಗೆ",
+                    "romanized": "Hāge",
+                    "english": "Similarly"
+                },
+                {
+                    "local": "ಇತಿಹಾಸದ",
+                    "romanized": "itihāsada",
+                    "english": "history's"
+                },
+                {
+                    "local": "ಪುಟಗಳನ್ನು",
+                    "romanized": "puṭagaḷannu",
+                    "english": "pages"
+                },
+                {
+                    "local": "ತಿರುಗಿಸಿದರೆ",
+                    "romanized": "tirugisidare",
+                    "english": "if turned"
+                },
+                {
+                    "local": "ಕದಂಬರು",
+                    "romanized": "Kadambaru",
+                    "english": "Kadambas"
+                },
+                {
+                    "local": "ಚಾಲುಕ್ಯರು",
+                    "romanized": "Cālukyaru",
+                    "english": "Chalukyas"
+                },
+                {
+                    "local": "ಹೊಯ್ಸಳರು",
+                    "romanized": "Hoysaḷaru",
+                    "english": "Hoysalas"
+                },
+                {
+                    "local": "ಕೆಲದಿ",
+                    "romanized": "Keladi",
+                    "english": "Keladi"
+                },
+                {
+                    "local": "ನಾಯಕರ",
+                    "romanized": "nāyakara",
+                    "english": "leaders'"
+                },
+                {
+                    "local": "ಹೆಜ್ಜೆ",
+                    "romanized": "hejje",
+                    "english": "foot"
+                },
+                {
+                    "local": "ಗುರುತುಗಳು",
+                    "romanized": "gurutugaḷu",
+                    "english": "marks"
+                },
+                {
+                    "local": "ಇಂದಿಗೂ",
+                    "romanized": "indigū",
+                    "english": "even today"
+                },
+                {
+                    "local": "ಅಳಿಯದೆ",
+                    "romanized": "aḷiyade",
+                    "english": "without fading"
+                },
+                {
+                    "local": "ಉಳಿದಿವೆ",
+                    "romanized": "uḷidive",
+                    "english": "remain"
+                }
+            ]
+        },
+        {
+            "start": 29.8,
+            "end": 36.5,
+            "local": {
+                "script": "ತುಂಗಾ ಮತ್ತು ಭದ್ರಾ ನದಿಗಳು ತುಂಗಭದ್ರೆಯಾಗಿ ಹರಿಯುವ ಪವಿತ್ರ ಕೂಡಲಿ ಸಂಗಮವು ಈ ನೆಲದ ಮತ್ತೊಂದು ವಿಶೇಷ.",
+                "romanized": "Tuṅgā mattu Bhadrā nadigaḷu Tuṅgabhadreyāgi hariyuva pavitra Kūḍali saṅgamavu ī nelada mattondu viśēṣa."
+            },
+            "english": "The holy Koodli confluence, where the Tunga and Bhadra rivers flow as the Tungabhadra, is another specialty of this land.",
+            "words": [
+                {
+                    "local": "ತುಂಗಾ",
+                    "romanized": "Tuṅgā",
+                    "english": "Tunga"
+                },
+                {
+                    "local": "ಮತ್ತು",
+                    "romanized": "mattu",
+                    "english": "and"
+                },
+                {
+                    "local": "ಭದ್ರಾ",
+                    "romanized": "Bhadrā",
+                    "english": "Bhadra"
+                },
+                {
+                    "local": "ನದಿಗಳು",
+                    "romanized": "nadigaḷu",
+                    "english": "rivers"
+                },
+                {
+                    "local": "ತುಂಗಭದ್ರೆಯಾಗಿ",
+                    "romanized": "Tuṅgabhadreyāgi",
+                    "english": "as Tungabhadra"
+                },
+                {
+                    "local": "ಹರಿಯುವ",
+                    "romanized": "hariyuva",
+                    "english": "flowing"
+                },
+                {
+                    "local": "ಪವಿತ್ರ",
+                    "romanized": "pavitra",
+                    "english": "holy"
+                },
+                {
+                    "local": "ಕೂಡಲಿ",
+                    "romanized": "Kūḍali",
+                    "english": "Koodli"
+                },
+                {
+                    "local": "ಸಂಗಮವು",
+                    "romanized": "saṅgamavu",
+                    "english": "confluence"
+                },
+                {
+                    "local": "ಈ",
+                    "romanized": "ī",
+                    "english": "this"
+                },
+                {
+                    "local": "ನೆಲದ",
+                    "romanized": "nelada",
+                    "english": "land's"
+                },
+                {
+                    "local": "ಮತ್ತೊಂದು",
+                    "romanized": "mattondu",
+                    "english": "another"
+                },
+                {
+                    "local": "ವಿಶೇಷ",
+                    "romanized": "viśēṣa",
+                    "english": "specialty"
+                }
+            ]
+        },
+        {
+            "start": 37.2,
+            "end": 49.5,
+            "local": {
+                "script": "ಕೊಡಚಾದ್ರಿಯ ಮೋಡಗಳ ಮಡಿಲು, ಆಗುಂಬೆಯ ಮಳೆಕಾಡಿನ ಸೊಬಗು, ಕೆಲದಿ ನಾಯಕರ ಹೆಜ್ಜೆ ಗುರುತುಗಳು ಮತ್ತು ಈ ಪಯಣಕ್ಕೆ ಮತ್ತೊಂದು ಮೆರಗು ನೀಡುವ ಜೋಗದ ಜಲಧಾರೆಯ ಭವ್ಯ ಅನುಭವ.",
+                "romanized": "Koḍacādriya mōḍagaḷa maḍilu, Āgumbeya maḷekāḍina sobagu, Keladi nāyakara hejje gurutugaḷu mattu ī payaṇakke mattondu meragu nīḍuva Jōgada jaladhāreya bhavya anubhava."
+            },
+            "english": "The lap of Kodachadri clouds, the beauty of Agumbe rainforest, the footprints of Keladi Nayakas, and the grand experience of Jog Falls that adds another charm to this journey.",
+            "words": [
+                {
+                    "local": "ಕೊಡಚಾದ್ರಿಯ",
+                    "romanized": "Koḍacādriya",
+                    "english": "Kodachadri's"
+                },
+                {
+                    "local": "ಮೋಡಗಳ",
+                    "romanized": "mōḍagaḷa",
+                    "english": "clouds'"
+                },
+                {
+                    "local": "ಮಡಿಲು",
+                    "romanized": "maḍilu",
+                    "english": "lap"
+                },
+                {
+                    "local": "ಆಗುಂಬೆಯ",
+                    "romanized": "Āgumbeya",
+                    "english": "Agumbe's"
+                },
+                {
+                    "local": "ಮಳೆಕಾಡಿನ",
+                    "romanized": "maḷekāḍina",
+                    "english": "rainforest's"
+                },
+                {
+                    "local": "ಸೊಬಗು",
+                    "romanized": "sobagu",
+                    "english": "beauty"
+                },
+                {
+                    "local": "ಕೆಲದಿ",
+                    "romanized": "Keladi",
+                    "english": "Keladi"
+                },
+                {
+                    "local": "ನಾಯಕರ",
+                    "romanized": "nāyakara",
+                    "english": "leaders'"
+                },
+                {
+                    "local": "ಹೆಜ್ಜೆ",
+                    "romanized": "hejje",
+                    "english": "foot"
+                },
+                {
+                    "local": "ಗುರುತುಗಳು",
+                    "romanized": "gurutugaḷu",
+                    "english": "marks"
+                },
+                {
+                    "local": "ಮತ್ತು",
+                    "romanized": "mattu",
+                    "english": "and"
+                },
+                {
+                    "local": "ಈ",
+                    "romanized": "ī",
+                    "english": "this"
+                },
+                {
+                    "local": "ಪಯಣಕ್ಕೆ",
+                    "romanized": "payaṇakke",
+                    "english": "to the journey"
+                },
+                {
+                    "local": "ಮತ್ತೊಂದು",
+                    "romanized": "mattondu",
+                    "english": "another"
+                },
+                {
+                    "local": "ಮೆರಗು",
+                    "romanized": "meragu",
+                    "english": "charm"
+                },
+                {
+                    "local": "ನೀಡುವ",
+                    "romanized": "nīḍuva",
+                    "english": "giving"
+                },
+                {
+                    "local": "ಜೋಗದ",
+                    "romanized": "Jōgada",
+                    "english": "Jog's"
+                },
+                {
+                    "local": "ಜಲಧಾರೆಯ",
+                    "romanized": "jaladhāreya",
+                    "english": "waterfall's"
+                },
+                {
+                    "local": "ಭವ್ಯ",
+                    "romanized": "bhavya",
+                    "english": "grand"
+                },
+                {
+                    "local": "ಅನುಭವ",
+                    "romanized": "anubhava",
+                    "english": "experience"
+                }
+            ]
+        },
+        {
+            "start": 49.8,
+            "end": 53.8,
+            "local": {
+                "script": "ಇವೆಲ್ಲವೂ ಸೇರಿ ಶಿವಮೊಗ್ಗವನ್ನು ಪ್ರಕೃತಿಯ ಸ್ವರ್ಗವನ್ನಾಗಿಸಿವೆ.",
+                "romanized": "Ivellavū sēri Śivamoggavan'nu prakr̥tiya svargavannāgisive."
+            },
+            "english": "All these together have made Shivamogga a paradise of nature.",
+            "words": [
+                {
+                    "local": "ಇವೆಲ್ಲವೂ",
+                    "romanized": "Ivellavū",
+                    "english": "all these"
+                },
+                {
+                    "local": "ಸೇರಿ",
+                    "romanized": "sēri",
+                    "english": "together"
+                },
+                {
+                    "local": "ಶಿವಮೊಗ್ಗವನ್ನು",
+                    "romanized": "Śivamoggavan'nu",
+                    "english": "Shivamogga"
+                },
+                {
+                    "local": "ಪ್ರಕೃತಿಯ",
+                    "romanized": "prakr̥tiya",
+                    "english": "nature's"
+                },
+                {
+                    "local": "ಸ್ವರ್ಗವನ್ನಾಗಿಸಿವೆ",
+                    "romanized": "svargavannāgisive",
+                    "english": "have made a paradise"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "video": {
+        "language": "Hindi",
+        "duration": 11.0
+    },
+    "segments": [
+        {
+            "start": 3.5,
+            "end": 6.0,
+            "local": {
+                "script": "आदरणीय",
+                "romanized": "Ādaraṇīya"
+            },
+            "english": "Respected",
+            "words": [
+                {
+                    "local": "आदरणीय",
+                    "romanized": "Ādaraṇīya",
+                    "english": "Respected"
+                }
+            ]
+        }
+    ]
+}

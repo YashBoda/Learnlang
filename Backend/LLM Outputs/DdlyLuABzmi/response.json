@@ -1,0 +1,449 @@
+{
+    "video": {
+        "language": "Kannada",
+        "duration": 54.0
+    },
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 10.5,
+            "local": {
+                "script": "ಕಲ್ಯಾಣ ನಾಡಿನ ಕಾವ್ಯಾತ್ಮಕ ನಾದ, ತೂಗರಿಯ ಕಣಜವಾಗಿ ದೇಶಕ್ಕೆ ಅನ್ನ ನೀಡುವ ಧರೆ, ಬದುಕಿನ ಸರಳತೆಯಲ್ಲೂ ಸಂಸ್ಕೃತಿಯ ಶ್ರೀಮಂತಿಕೆ ತುಂಬಿರುವ ನಾಡು ಕಲಬುರಗಿ.",
+                "romanized": "Kalyāṇa nāḍina kāvyātmaka nāda, tūgariya kaṇajavāgi dēśakke anna nīḍuva dhare, badukina saraḷateyallū saṁskrutiya śrīmantike tumbiruva nāḍu Kalaburagi."
+            },
+            "english": "The poetic sound of the land of Kalyana, the earth that feeds the country as a granary, the land filled with the richness of culture even in the simplicity of life is Kalaburagi.",
+            "words": [
+                {
+                    "local": "ಕಲ್ಯಾಣ",
+                    "romanized": "Kalyāṇa",
+                    "english": "Kalyana"
+                },
+                {
+                    "local": "ನಾಡಿನ",
+                    "romanized": "nāḍina",
+                    "english": "of the land"
+                },
+                {
+                    "local": "ಕಾವ್ಯಾತ್ಮಕ",
+                    "romanized": "kāvyātmaka",
+                    "english": "poetic"
+                },
+                {
+                    "local": "ನಾದ",
+                    "romanized": "nāda",
+                    "english": "sound"
+                },
+                {
+                    "local": "ತೂಗರಿಯ",
+                    "romanized": "tūgariya",
+                    "english": "granary"
+                },
+                {
+                    "local": "ಕಣಜವಾಗಿ",
+                    "romanized": "kaṇajavāgi",
+                    "english": "as a granary"
+                },
+                {
+                    "local": "ದೇಶಕ್ಕೆ",
+                    "romanized": "dēśakke",
+                    "english": "to the country"
+                },
+                {
+                    "local": "ಅನ್ನ",
+                    "romanized": "anna",
+                    "english": "food"
+                },
+                {
+                    "local": "ನೀಡುವ",
+                    "romanized": "nīḍuva",
+                    "english": "giving"
+                },
+                {
+                    "local": "ಧರೆ",
+                    "romanized": "dhare",
+                    "english": "earth"
+                },
+                {
+                    "local": "ಬದುಕಿನ",
+                    "romanized": "badukina",
+                    "english": "of life"
+                },
+                {
+                    "local": "ಸರಳತೆಯಲ್ಲೂ",
+                    "romanized": "saraḷateyallū",
+                    "english": "even in simplicity"
+                },
+                {
+                    "local": "ಸಂಸ್ಕೃತಿಯ",
+                    "romanized": "saṁskrutiya",
+                    "english": "of culture"
+                },
+                {
+                    "local": "ಶ್ರೀಮಂತಿಕೆ",
+                    "romanized": "śrīmantike",
+                    "english": "richness"
+                },
+                {
+                    "local": "ತುಂಬಿರುವ",
+                    "romanized": "tumbiruva",
+                    "english": "filled"
+                },
+                {
+                    "local": "ನಾಡು",
+                    "romanized": "nāḍu",
+                    "english": "land"
+                },
+                {
+                    "local": "ಕಲಬುರಗಿ",
+                    "romanized": "Kalaburagi",
+                    "english": "Kalaburagi"
+                }
+            ]
+        },
+        {
+            "start": 13.3,
+            "end": 22.5,
+            "local": {
+                "script": "ರಾಷ್ಟ್ರಕೂಟರ ಸಾಮ್ರಾಜ್ಯಕ್ಕೆ ಸಾಕ್ಷಿಯಾದ ಈ ನೆಲ, ಇಲ್ಲಿನ ಮಾನ್ಯಖೇಟ ಕೇವಲ ರಾಷ್ಟ್ರಕೂಟರ ರಾಜಧಾನಿಯಾಗಿರಲಿಲ್ಲ, ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಬೆಳಕಾಗಿತ್ತು.",
+                "romanized": "Rāṣṭrakūṭara sām rājyakke sākṣiyāda ī nela, illina Mānyakhēṭa kēvala Rāṣṭrakūṭara rājadhāniyāgiralilla, Kannaḍa sāhityada beḷakāgittu."
+            },
+            "english": "This land, which witnessed the empire of the Rashtrakutas, the Manyakheta here was not just the capital of the Rashtrakutas, it was the light of Kannada literature.",
+            "words": [
+                {
+                    "local": "ರಾಷ್ಟ್ರಕೂಟರ",
+                    "romanized": "Rāṣṭrakūṭara",
+                    "english": "Rashtrakutas'"
+                },
+                {
+                    "local": "ಸಾಮ್ರಾಜ್ಯಕ್ಕೆ",
+                    "romanized": "sām rājyakke",
+                    "english": "to the empire"
+                },
+                {
+                    "local": "ಸಾಕ್ಷಿಯಾದ",
+                    "romanized": "sākṣiyāda",
+                    "english": "witnessed"
+                },
+                {
+                    "local": "ಈ",
+                    "romanized": "ī",
+                    "english": "this"
+                },
+                {
+                    "local": "ನೆಲ",
+                    "romanized": "nela",
+                    "english": "land"
+                },
+                {
+                    "local": "ಇಲ್ಲಿನ",
+                    "romanized": "illina",
+                    "english": "here"
+                },
+                {
+                    "local": "ಮಾನ್ಯಖೇಟ",
+                    "romanized": "Mānyakhēṭa",
+                    "english": "Manyakheta"
+                },
+                {
+                    "local": "ಕೇವಲ",
+                    "romanized": "kēvala",
+                    "english": "only"
+                },
+                {
+                    "local": "ರಾಷ್ಟ್ರಕೂಟರ",
+                    "romanized": "Rāṣṭrakūṭara",
+                    "english": "Rashtrakutas'"
+                },
+                {
+                    "local": "ರಾಜಧಾನಿಯಾಗಿರಲಿಲ್ಲ",
+                    "romanized": "rājadhāniyāgiralilla",
+                    "english": "was not the capital"
+                },
+                {
+                    "local": "ಕನ್ನಡ",
+                    "romanized": "Kannaḍa",
+                    "english": "Kannada"
+                },
+                {
+                    "local": "ಸಾಹಿತ್ಯದ",
+                    "romanized": "sāhityada",
+                    "english": "of literature"
+                },
+                {
+                    "local": "ಬೆಳಕಾಗಿತ್ತು",
+                    "romanized": "beḷakāgittu",
+                    "english": "was the light"
+                }
+            ]
+        },
+        {
+            "start": 23.0,
+            "end": 33.5,
+            "local": {
+                "script": "ಹಾಗೆಯೇ ಸಾಮ್ರಾಟ್ ಅಶೋಕನ ಏಕೈಕ ಕಲ್ಲಿನ ಚಿತ್ರವಿರುವ ಸನ್ನತಿ, ಕಲ್ಯಾಣ ಚಾಲುಕ್ಯರ ಶಿಲ್ಪಕಲೆಯ ವೈಭವ ಕಲಬುರಗಿಯ ಇತಿಹಾಸದ ಆಳವನ್ನು ಇನ್ನಷ್ಟು ತೆರೆದಿರುತ್ತವೆ.",
+                "romanized": "Hāgēyē Sām rāṭ Aśōkana ēkaika kallina citraviruva Sannati, Kalyāṇa Cālukyara śilpakaleya vaibhava Kalaburagiya itihāsada āḷavannu innastu terediruttave."
+            },
+            "english": "Similarly, Sannati, which has the only stone image of Emperor Ashoka, and the splendor of the sculpture of the Kalyana Chalukyas further open up the depth of Kalaburagi's history.",
+            "words": [
+                {
+                    "local": "ಹಾಗೆಯೇ",
+                    "romanized": "Hāgēyē",
+                    "english": "Similarly"
+                },
+                {
+                    "local": "ಸಾಮ್ರಾಟ್",
+                    "romanized": "Sām rāṭ",
+                    "english": "Emperor"
+                },
+                {
+                    "local": "ಅಶೋಕನ",
+                    "romanized": "Aśōkana",
+                    "english": "Ashoka's"
+                },
+                {
+                    "local": "ಏಕೈಕ",
+                    "romanized": "ēkaika",
+                    "english": "only"
+                },
+                {
+                    "local": "ಕಲ್ಲಿನ",
+                    "romanized": "kallina",
+                    "english": "stone"
+                },
+                {
+                    "local": "ಚಿತ್ರವಿರುವ",
+                    "romanized": "citraviruva",
+                    "english": "having the image"
+                },
+                {
+                    "local": "ಸನ್ನತಿ",
+                    "romanized": "Sannati",
+                    "english": "Sannati"
+                },
+                {
+                    "local": "ಕಲ್ಯಾಣ",
+                    "romanized": "Kalyāṇa",
+                    "english": "Kalyana"
+                },
+                {
+                    "local": "ಚಾಲುಕ್ಯರ",
+                    "romanized": "Cālukyara",
+                    "english": "Chalukyas'"
+                },
+                {
+                    "local": "ಶಿಲ್ಪಕಲೆಯ",
+                    "romanized": "śilpakaleya",
+                    "english": "of sculpture"
+                },
+                {
+                    "local": "ವೈಭವ",
+                    "romanized": "vaibhava",
+                    "english": "splendor"
+                },
+                {
+                    "local": "ಕಲಬುರಗಿಯ",
+                    "romanized": "Kalaburagiya",
+                    "english": "Kalaburagi's"
+                },
+                {
+                    "local": "ಇತಿಹಾಸದ",
+                    "romanized": "itihāsada",
+                    "english": "of history"
+                },
+                {
+                    "local": "ಆಳವನ್ನು",
+                    "romanized": "āḷavannu",
+                    "english": "depth"
+                },
+                {
+                    "local": "ಇನ್ನಷ್ಟು",
+                    "romanized": "innastu",
+                    "english": "further"
+                },
+                {
+                    "local": "ತೆರೆದಿರುತ್ತವೆ",
+                    "romanized": "terediruttave",
+                    "english": "open up"
+                }
+            ]
+        },
+        {
+            "start": 34.0,
+            "end": 40.5,
+            "local": {
+                "script": "ಇದೇ ಮಣ್ಣಿನಲ್ಲಿ ಸಮಾನತೆ ಮತ್ತು ಮಾನವೀಯತೆಯ ಸಂದೇಶ ಸಾರಿದ ಶರಣ ಬಸವೇಶ್ವರರ ದೇವಸ್ಥಾನವೂ ನಿಂತಿದೆ.",
+                "romanized": "Idē maṇṇinalli samānate mattu mānavīyateya sandēśa sāridha Śaraṇa Basavēśvarara dēvasthānavū nintide."
+            },
+            "english": "In this same soil stands the temple of Sharana Basaveshwara, who preached the message of equality and humanity.",
+            "words": [
+                {
+                    "local": "ಇದೇ",
+                    "romanized": "Idē",
+                    "english": "this same"
+                },
+                {
+                    "local": "ಮಣ್ಣಿನಲ್ಲಿ",
+                    "romanized": "maṇṇinalli",
+                    "english": "in the soil"
+                },
+                {
+                    "local": "ಸಮಾನತೆ",
+                    "romanized": "samānate",
+                    "english": "equality"
+                },
+                {
+                    "local": "ಮತ್ತು",
+                    "romanized": "mattu",
+                    "english": "and"
+                },
+                {
+                    "local": "ಮಾನವೀಯತೆಯ",
+                    "romanized": "mānavīyateya",
+                    "english": "of humanity"
+                },
+                {
+                    "local": "ಸಂದೇಶ",
+                    "romanized": "sandēśa",
+                    "english": "message"
+                },
+                {
+                    "local": "ಸಾರಿದ",
+                    "romanized": "sāridha",
+                    "english": "preached"
+                },
+                {
+                    "local": "ಶರಣ",
+                    "romanized": "Śaraṇa",
+                    "english": "Sharana"
+                },
+                {
+                    "local": "ಬಸವೇಶ್ವರರ",
+                    "romanized": "Basavēśvarara",
+                    "english": "Basaveshwara's"
+                },
+                {
+                    "local": "ದೇವಸ್ಥಾನವೂ",
+                    "romanized": "dēvasthānavū",
+                    "english": "temple"
+                },
+                {
+                    "local": "ನಿಂತಿದೆ",
+                    "romanized": "nintide",
+                    "english": "stands"
+                }
+            ]
+        },
+        {
+            "start": 41.0,
+            "end": 47.5,
+            "local": {
+                "script": "ಅದರೊಂದಿಗೆ ಚಿಂಚೋಳಿಯ ಹಸಿರು ಕಾಡುಗಳಿಂದ ಚಂದ್ರಂಪಳ್ಳಿಯ ಜಲಾಶಯದವರೆಗೆ ಕಲಬುರಗಿಯ ಮತ್ತೊಂದು ಮುಖ ತೆರೆದುಕೊಳ್ಳುತ್ತೆ.",
+                "romanized": "Adarondige Cin cōḷiya hasiru kāḍugaḷinda Candrampaḷḷiya jalāśayadavarage Kalaburagiya mattondu mukha teredukoḷḷutte."
+            },
+            "english": "Along with that, from the green forests of Chincholi to the reservoir of Chandrampalli, another face of Kalaburagi opens up.",
+            "words": [
+                {
+                    "local": "ಅದರೊಂದಿಗೆ",
+                    "romanized": "Adarondige",
+                    "english": "along with that"
+                },
+                {
+                    "local": "ಚಿಂಚೋಳಿಯ",
+                    "romanized": "Cin cōḷiya",
+                    "english": "Chincholi's"
+                },
+                {
+                    "local": "ಹಸಿರು",
+                    "romanized": "hasiru",
+                    "english": "green"
+                },
+                {
+                    "local": "ಕಾಡುಗಳಿಂದ",
+                    "romanized": "kāḍugaḷinda",
+                    "english": "from forests"
+                },
+                {
+                    "local": "ಚಂದ್ರಂಪಳ್ಳಿಯ",
+                    "romanized": "Candrampaḷḷiya",
+                    "english": "Chandrampalli's"
+                },
+                {
+                    "local": "ಜಲಾಶಯದವರೆಗೆ",
+                    "romanized": "jalāśayadavarage",
+                    "english": "up to the reservoir"
+                },
+                {
+                    "local": "ಕಲಬುರಗಿಯ",
+                    "romanized": "Kalaburagiya",
+                    "english": "Kalaburagi's"
+                },
+                {
+                    "local": "ಮತ್ತೊಂದು",
+                    "romanized": "mattondu",
+                    "english": "another"
+                },
+                {
+                    "local": "ಮುಖ",
+                    "romanized": "mukha",
+                    "english": "face"
+                },
+                {
+                    "local": "ತೆರೆದುಕೊಳ್ಳುತ್ತೆ",
+                    "romanized": "teredukoḷḷutte",
+                    "english": "opens up"
+                }
+            ]
+        },
+        {
+            "start": 48.0,
+            "end": 53.5,
+            "local": {
+                "script": "ಹೀಗೆ ಕಲಬುರಗಿಯ ಪ್ರತಿಯೊಂದು ಕಥೆಯೂ ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯನ್ನು ಇನ್ನಷ್ಟು ಎತ್ತರಕ್ಕೇರಿಸುತ್ತೆ.",
+                "romanized": "Hīge Kalaburagiya pratiyondu katheyū Karṇāṭakada hemme yannu innastu ettarakkērisutte."
+            },
+            "english": "Thus, every story of Kalaburagi raises the pride of Karnataka even higher.",
+            "words": [
+                {
+                    "local": "ಹೀಗೆ",
+                    "romanized": "Hīge",
+                    "english": "Thus"
+                },
+                {
+                    "local": "ಕಲಬುರಗಿಯ",
+                    "romanized": "Kalaburagiya",
+                    "english": "Kalaburagi's"
+                },
+                {
+                    "local": "ಪ್ರತಿಯೊಂದು",
+                    "romanized": "pratiyondu",
+                    "english": "every"
+                },
+                {
+                    "local": "ಕಥೆಯೂ",
+                    "romanized": "katheyū",
+                    "english": "story"
+                },
+                {
+                    "local": "ಕರ್ನಾಟಕದ",
+                    "romanized": "Karṇāṭakada",
+                    "english": "Karnataka's"
+                },
+                {
+                    "local": "ಹೆಮ್ಮೆಯನ್ನು",
+                    "romanized": "hemme yannu",
+                    "english": "pride"
+                },
+                {
+                    "local": "ಇನ್ನಷ್ಟು",
+                    "romanized": "innastu",
+                    "english": "even more"
+                },
+                {
+                    "local": "ಎತ್ತರಕ್ಕೇರಿಸುತ್ತೆ",
+                    "romanized": "ettarakkērisutte",
+                    "english": "raises higher"
+                }
+            ]
+        }
+    ]
+}
