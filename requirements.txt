@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+
+sqlalchemy
+psycopg[binary]
+
+pydantic
+pydantic-settings
+
+yt-dlp
+
+openai
+
+python-multipart
