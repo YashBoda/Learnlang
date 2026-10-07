@@ -3,6 +3,8 @@ from pathlib import Path
 import instaloader
 import re
 
+from app.config import settings
+
 # import yt_dlp
 
 
@@ -49,10 +51,11 @@ class MediaService:
 
         shortcode = match.group(1)
 
-        output_dir = Path("downloads")
+        output_dir = settings.video_storage_path
         output_dir.mkdir(parents=True, exist_ok=True)
 
         L = instaloader.Instaloader(
+            dirname_pattern=str(output_dir),
             filename_pattern="{shortcode}"
         )
 
@@ -63,7 +66,7 @@ class MediaService:
 
         L.download_post(
             post,
-            target=str(output_dir)
+            target=shortcode
         )
 
         video_path = output_dir / f"{shortcode}.mp4"

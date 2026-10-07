@@ -1,10 +1,10 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from sqlalchemy.orm import Session
 
-# from app.database import get_db
+from app.services.video_service import get_video
 from app.workflows.process_video import ProcessVideoWorkflow
 
 
@@ -33,3 +33,8 @@ def process_video(
     )
 
     return translated_json
+
+
+@router.get("/{video_name}", response_class=FileResponse)
+def serve_video(video_name: str) -> FileResponse:
+    return get_video(video_name)

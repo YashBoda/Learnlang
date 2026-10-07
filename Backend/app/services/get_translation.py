@@ -20,8 +20,6 @@ try:
 
     if not google_key:
         raise ValueError("GEMINI_API_KEY_2_2 is not set")
-    else:
-        print(f'\n\n\ngoogle_key : {google_key}')
 
 except Exception as e:
     print(f"Error loading Gemini API key: {e}")
