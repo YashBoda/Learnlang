@@ -26,7 +26,7 @@ class URLService:
     def get_shortcode(self, url: str) -> str:
 
         match = re.search(
-            r"/(?:reel|reels)/([^/?]+)",
+            r"/(?:reel|reels|p)/([^/?]+)",
             url,
         )
 

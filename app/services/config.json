@@ -1,0 +1,24 @@
+{
+    "stages": {
+        "detect": {
+            "python": "C:/Users/yash/Desktop/LearnLang/vaani-env/Scripts/python.exe",
+            "script": "./runners/detect_runner.py"
+        },
+        "transcribe": {
+            "python": "C:/Users/yash/Desktop/LearnLang/indic-env/Scripts/python.exe",
+            "script": "./runners/transcribe_runner.py"
+        },
+        "translate": {
+            "python": "C:/Users/yash/Desktop/LearnLang/IndicTrans2/Scripts/python.exe",
+            "script": "./runners/translate_runner.py"
+        },
+        "romanize": {
+            "python": "C:/Users/yash/Desktop/LearnLang/venv_xlit310/Scripts/python.exe",
+            "script": "./runners/romanize_runner.py"
+        },
+        "align": {
+            "python": "C:/Users/yash/Desktop/LearnLang/indic-env/Scripts/python.exe",
+            "script": "./runners/align_runner.py"
+        }
+    }
+}

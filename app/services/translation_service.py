@@ -1,64 +1,50 @@
-# from typing import List
-
-# from openai import OpenAI
-# from pydantic import BaseModel
+from app.config import settings
+from app.services.venv_runner import run_inference
 
 
-# class SegmentTranslation(BaseModel):
+INDIC_TRANS2_CODES = {
+    "as": "asm_Beng",
+    "bn": "ben_Beng",
+    "brx": "brx_Deva",
+    "doi": "doi_Deva",
+    "gu": "guj_Gujr",
+    "hi": "hin_Deva",
+    "kn": "kan_Knda",
+    "ks": "kas_Arab",
+    "mai": "mai_Deva",
+    "ml": "mal_Mlym",
+    "mni": "mni_Beng",
+    "mr": "mar_Deva",
+    "ne": "npi_Deva",
+    "or": "ory_Orya",
+    "pa": "pan_Guru",
+    "sa": "san_Deva",
+    "sat": "sat_Olck",
+    "sd": "snd_Arab",
+    "ta": "tam_Taml",
+    "te": "tel_Telu",
+    "ur": "urd_Arab",
+}
 
-#     segment_index: int
 
-#     local_text: str
+class TranslationService:
+    def translate(self, text: str, language_code: str) -> str:
+        try:
+            source_language = INDIC_TRANS2_CODES[language_code]
+        except KeyError as exc:
+            raise ValueError(
+                f"IndicTrans2 does not support language code: {language_code}"
+            ) from exc
 
-#     english_text: str
-
-#     romanized_text: str
-
-
-# class TranslationResult(BaseModel):
-
-#     language_code: str
-
-#     segments: List[SegmentTranslation]
-
-
-# class TranslationService:
-
-#     def __init__(self):
-
-#         self.client = OpenAI()
-
-#     def process(
-#         self,
-#         language_name: str,
-#         transcript: str,
-#     ) -> TranslationResult:
-
-#         prompt = f"""
-# You are a language-learning assistant.
-
-# The spoken language is believed to be:
-# {language_name}
-
-# Given the transcript below, produce:
-
-# 1. The original local-language text.
-# 2. An accurate English translation.
-# 3. Romanization using Latin characters so an English speaker
-#    can understand how the local language is pronounced.
-
-# Do not translate the romanization.
-# Do not invent sentences.
-# Preserve the meaning of the original speech.
-
-# Transcript:
-# {transcript}
-# """
-
-#         response = self.client.responses.parse(
-#             model="gpt-5.6-luna",
-#             input=prompt,
-#             text_format=TranslationResult,
-#         )
-
-#         return response.output_parsed
+        result = run_inference(
+            settings.indic_trans2_python,
+            "translate",
+            {
+                "text": text,
+                "source_language": source_language,
+                "target_language": "eng_Latn",
+            },
+        )
+        if not isinstance(result, str) or not result.strip():
+            raise ValueError("IndicTrans2 returned an empty translation.")
+        return result.strip()

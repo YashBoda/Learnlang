@@ -8,19 +8,21 @@ env/
 __pycache__/
 *.py[cod]
 *.pyo
+.ipynb_checkpoints/
 
 # Environment/secrets
 .env
 .env.*
+backend_env
 
 # Downloaded videos
 downloads/
 Extracted Audios/
 LLM Outputs/
+NLP_Approach_Output/
 storage/
 
 # Models / large files
-models/
 *.pt
 *.pth
 *.onnx
