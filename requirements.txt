@@ -9,7 +9,9 @@ pydantic-settings
 
 yt-dlp
 instaloader
+clerk-backend-api
 
 openai
+langchain-google-genai
 
 python-multipart

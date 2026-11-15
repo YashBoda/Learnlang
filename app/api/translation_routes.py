@@ -4,7 +4,12 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services.NLP_approach import main as run_nlp_approach
+from app.services.llm_translation_service import (
+    GeminiNotConfiguredError,
+    GeminiResponseError,
+)
 from app.workflows.process_reel_nlp import ProcessReelNLPWorkflow
+from app.workflows.process_reel_llm import ProcessReelLLMWorkflow
 
 
 router = APIRouter(
@@ -18,6 +23,10 @@ class NLPTranslationRequest(BaseModel):
 
 
 class NLPReelTranslationRequest(BaseModel):
+    url: str = Field(min_length=1)
+
+
+class LLMReelTranslationRequest(BaseModel):
     url: str = Field(min_length=1)
 
 
@@ -43,3 +52,17 @@ def translate_reel_with_nlp_approach(
         return ProcessReelNLPWorkflow().execute(request.url)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/llm-approach")
+def translate_reel_with_llm_approach(
+    request: LLMReelTranslationRequest,
+) -> dict:
+    try:
+        return ProcessReelLLMWorkflow().execute(request.url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except GeminiNotConfiguredError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except GeminiResponseError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc

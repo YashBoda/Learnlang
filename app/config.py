@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str | None = None
     OPENAI_API_KEY: str | None = None
     NGROK_AUTH_TOKEN: str | None = None
+    CLERK_SECRET_KEY: str | None = None
+    CLERK_JWT_KEY: str | None = None
+    CLERK_AUTHORIZED_PARTIES: str = ""
 
     VIDEO_STORAGE_PATH: str = "./downloads"
     AUDIO_STORAGE_PATH: str = "./storage/audio"
@@ -73,7 +76,7 @@ class Settings(BaseSettings):
         return self.resolve_project_path(self.INDIC_TRANS2_PYTHON)
 
     class Config:
-        env_file = ".env"
+        env_file = Path(__file__).resolve().parents[2] / ".env"
         extra = "ignore"
 
 

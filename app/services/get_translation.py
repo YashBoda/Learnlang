@@ -14,7 +14,7 @@ from app.services.translation_service import TranslationService
 
 def get_translation(url: str) -> tuple[Path, dict[str, Any]]:
     media_service = MediaService()
-    video_path, shortcode = media_service.download_reel(url)
+    video_path, _, shortcode = media_service.download_reel(url)
     audio_path = settings.audio_storage_path / shortcode / "audio.wav"
     media_service.extract_audio(video_path, audio_path)
 
