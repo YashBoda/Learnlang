@@ -1,5 +1,3 @@
-from uuid import UUID
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -11,19 +9,8 @@ class VideoRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def find_by_source_shortcode(
-        self,
-        user_id: UUID,
-        source: str,
-        shortcode: str,
-    ):
-
-        stmt = select(Video).where(
-            Video.user_id == user_id,
-            Video.source == source,
-            Video.shortcode == shortcode,
-        )
-
+    def find_by_shortcode(self, shortcode: str) -> Video | None:
+        stmt = select(Video).where(Video.shortcode == shortcode)
         return self.db.scalar(stmt)
 
     def create(self, video: Video):

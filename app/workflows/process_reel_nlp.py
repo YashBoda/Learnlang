@@ -23,6 +23,6 @@ class ProcessReelNLPWorkflow:
                 "Downloaded reel shortcode did not match the requested reel"
             )
 
-        audio_path = settings.audio_storage_path / shortcode / "audio.wav"
+        audio_path = settings.video_storage_path / shortcode / "audio.wav"
         self.media_service.extract_audio(Path(video_path), audio_path)
         return run_nlp_approach(audio_path)

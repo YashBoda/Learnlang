@@ -11,7 +11,6 @@ class Settings(BaseSettings):
     NGROK_AUTH_TOKEN: str | None = None
     CLERK_SECRET_KEY: str | None = None
     CLERK_JWT_KEY: str | None = None
-    CLERK_AUTHORIZED_PARTIES: str = ""
 
     VIDEO_STORAGE_PATH: str = "./downloads"
     AUDIO_STORAGE_PATH: str = "./storage/audio"

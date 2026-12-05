@@ -6,6 +6,8 @@ from typing import Annotated, Any
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from clerk_backend_api import (
     AuthenticateRequestOptions,
@@ -14,6 +16,8 @@ from clerk_backend_api import (
 )
 
 from app.config import settings
+from app.database import get_db
+from app.models.user import User
 
 http_bearer = HTTPBearer(auto_error=False)
 
@@ -41,6 +45,7 @@ def _decode_unverified_payload(
     return payload, None
 
 
+
 def require_auth(
     request: Request,
     _credentials: Annotated[
@@ -48,6 +53,7 @@ def require_auth(
         Depends(http_bearer)
     ] = None,
 ) -> RequestState:
+
     if _credentials is not None:
         decoded_payload, decode_error = _decode_unverified_payload(
             _credentials.credentials
@@ -70,24 +76,19 @@ def require_auth(
             detail="Clerk server-side token verification is not configured.",
         )
 
-    authorized_parties = [
-        party.strip()
-        for party in settings.CLERK_AUTHORIZED_PARTIES.split(",")
-        if party.strip()
-    ]
-
+    # Verify the token cryptographically without restricting its authorized party.
     state = authenticate_request(
         request,
         AuthenticateRequestOptions(
             secret_key=settings.CLERK_SECRET_KEY,
             jwt_key=settings.CLERK_JWT_KEY,
-            authorized_parties=authorized_parties,
             accepts_token=["session_token"],
         ),
     )
 
     if not state.is_signed_in:
         reason = state.reason
+
         failure_detail = {
             "code": reason.value[0] if reason else "unauthorized",
             "message": (
@@ -95,13 +96,12 @@ def require_auth(
                 or "Clerk could not verify the supplied session token."
             ),
         }
-        print(
-            json.dumps(
-                {"verification": "failed", "reason": failure_detail},
-                indent=2,
-                ensure_ascii=False,
-            )
-        )
+
+        print(json.dumps({
+            "verification": "failed",
+            "reason": failure_detail,
+        }, indent=2))
+
         raise HTTPException(
             status_code=401,
             detail=failure_detail,
@@ -109,3 +109,23 @@ def require_auth(
         )
 
     return state
+
+
+def require_registered_user(
+    state: Annotated[RequestState, Depends(require_auth)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User:
+    clerk_id = state.payload.get("sub") if state.payload else None
+    if not isinstance(clerk_id, str) or not clerk_id:
+        raise HTTPException(
+            status_code=401,
+            detail="Verified Clerk session does not contain a user ID.",
+        )
+
+    user = db.scalar(select(User).where(User.clerk_id == clerk_id))
+    if user is None:
+        raise HTTPException(
+            status_code=403,
+            detail="User is not registered. Verify the session before processing reels.",
+        )
+    return user

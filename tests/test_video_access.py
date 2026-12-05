@@ -1,0 +1,222 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+from uuid import uuid4
+
+from fastapi import HTTPException
+from sqlalchemy.dialects import sqlite
+
+from app.api.video_routes import (
+    delete_processed_reel,
+    get_llm_output,
+    get_processed_reels,
+    serve_video,
+    serve_video_thumbnail,
+)
+
+
+class VideoAccessTests(unittest.TestCase):
+    def test_lists_processed_reel_metadata_and_thumbnail(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalars.return_value.all.return_value = [
+            SimpleNamespace(shortcode="Abc123", language="Kannada")
+        ]
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            reel_dir = Path(temp_dir) / "Abc123"
+            reel_dir.mkdir()
+            (reel_dir / "Abc123.info.json").write_text(
+                json.dumps(
+                    {
+                        "description": "Reel description",
+                        "channel": "creator",
+                        "like_count": 123,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (reel_dir / "Abc123.jpg").write_bytes(b"thumbnail")
+
+            with patch(
+                "app.api.video_routes.settings",
+                SimpleNamespace(video_storage_path=Path(temp_dir)),
+            ), patch(
+                "app.services.video_service.settings",
+                SimpleNamespace(video_storage_path=Path(temp_dir)),
+            ):
+                response = get_processed_reels(user, db)
+
+        query = str(db.scalars.call_args.args[0].compile(dialect=sqlite.dialect()))
+        self.assertIn("videos.is_stored IS 1", query)
+        self.assertIn("videos.is_processed IS 1", query)
+        self.assertEqual(
+            response,
+            {
+                "reels": [
+                    {
+                        "shortcode": "Abc123",
+                        "description": "Reel description",
+                        "channel": "creator",
+                        "like_count": 123,
+                        "language": "Kannada",
+                        "thumbnail_url": "/videos/thumbnails/Abc123",
+                    }
+                ]
+            },
+        )
+
+    def test_returns_empty_list_when_user_has_no_processed_reels(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalars.return_value.all.return_value = []
+
+        response = get_processed_reels(user, db)
+
+        self.assertEqual(response, {"reels": []})
+
+    def test_deletes_only_the_authenticated_users_reel_association(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        user_video = object()
+        db = Mock()
+        db.scalar.return_value = user_video
+
+        response = delete_processed_reel("Abc123", user, db)
+
+        self.assertEqual(
+            response,
+            {"message": "Reel removed from your processed reels."},
+        )
+        query = str(db.scalar.call_args.args[0].compile(dialect=sqlite.dialect()))
+        self.assertIn("user_videos.user_id = ?", query)
+        self.assertIn("videos.shortcode = ?", query)
+        db.delete.assert_called_once_with(user_video)
+        db.commit.assert_called_once()
+
+    def test_rejects_deleting_a_reel_not_associated_with_the_user(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = None
+
+        with self.assertRaises(HTTPException) as error:
+            delete_processed_reel("Abc123", user, db)
+
+        self.assertEqual(error.exception.status_code, 404)
+        self.assertEqual(error.exception.detail["code"], "reel_not_found")
+        db.delete.assert_not_called()
+        db.commit.assert_not_called()
+
+    def test_rejects_invalid_shortcode_before_querying_database(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+
+        with self.assertRaises(HTTPException) as error:
+            delete_processed_reel("../Abc123", user, db)
+
+        self.assertEqual(error.exception.status_code, 400)
+        db.scalar.assert_not_called()
+
+    def test_returns_reel_when_authenticated_user_has_processed_it(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = uuid4()
+        file_response = object()
+
+        with patch("app.api.video_routes.get_video", return_value=file_response) as get_video:
+            response = serve_video("Abc123.mp4", user, db)
+
+        self.assertIs(response, file_response)
+        get_video.assert_called_once_with("Abc123.mp4")
+
+    def test_rejects_reel_not_processed_by_authenticated_user(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = None
+
+        with self.assertRaises(HTTPException) as error:
+            serve_video("Abc123.mp4", user, db)
+
+        query = str(db.scalar.call_args.args[0].compile(dialect=sqlite.dialect()))
+        self.assertIn("videos.is_stored IS 1", query)
+        self.assertIn("videos.is_processed IS 1", query)
+        self.assertEqual(error.exception.status_code, 403)
+        self.assertEqual(
+            error.exception.detail,
+            {
+                "code": "reel_not_processed",
+                "message": "This reel has not been processed for the authenticated user.",
+            },
+        )
+
+    def test_rejects_thumbnail_for_reel_not_processed_by_user(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = None
+
+        with self.assertRaises(HTTPException) as error:
+            serve_video_thumbnail("Abc123", user, db)
+
+        self.assertEqual(error.exception.status_code, 403)
+
+    def test_returns_llm_output_for_reel_processed_by_user(self) -> None:
+        shortcode = "Abc123"
+        result = {
+            "video": {"language": "Kannada"},
+            "segments": [{"text": "hello"}],
+        }
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = uuid4()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / shortcode / "response.json"
+            output_path.parent.mkdir()
+            output_path.write_text(json.dumps(result), encoding="utf-8")
+
+            with patch(
+                "app.api.video_routes.settings",
+                SimpleNamespace(llm_outputs_path=Path(temp_dir)),
+            ):
+                response = get_llm_output(shortcode, user, db)
+
+        self.assertEqual(response, result)
+
+    def test_rejects_llm_output_for_reel_not_processed_by_user(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = None
+
+        with self.assertRaises(HTTPException) as error:
+            get_llm_output("Abc123", user, db)
+
+        self.assertEqual(error.exception.status_code, 403)
+        self.assertEqual(
+            error.exception.detail["code"],
+            "reel_not_processed",
+        )
+
+    def test_returns_not_found_when_processed_reel_has_no_llm_output(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = uuid4()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with patch(
+                "app.api.video_routes.settings",
+                SimpleNamespace(llm_outputs_path=Path(temp_dir)),
+            ):
+                with self.assertRaises(HTTPException) as error:
+                    get_llm_output("Abc123", user, db)
+
+        self.assertEqual(error.exception.status_code, 404)
+        self.assertEqual(
+            error.exception.detail["code"],
+            "llm_output_not_found",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

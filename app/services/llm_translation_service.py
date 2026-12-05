@@ -61,6 +61,8 @@ class GeminiTranslationService:
         )
 
     def translate_audio(self, audio_path: Path, shortcode: str) -> dict[str, Any]:
+        
+        print('Translate LLM Called !!!!')
         audio_path = Path(audio_path)
         if not audio_path.is_file():
             raise FileNotFoundError(f"Audio file not found: {audio_path}")

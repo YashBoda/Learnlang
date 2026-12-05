@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from app.config import settings
 from app.services.llm_translation_service import GeminiTranslationService
@@ -13,7 +13,11 @@ class ProcessReelLLMWorkflow:
         self.url_service = URLService()
         self.media_service = MediaService()
 
-    def execute(self, url: str) -> dict[str, Any]:
+    def execute(
+        self,
+        url: str,
+        on_downloaded: Callable[[str], None] | None = None,
+    ) -> dict[str, Any]:
         if not self.url_service.validate(url):
             raise ValueError("Unsupported or invalid Instagram URL")
 
@@ -27,7 +31,9 @@ class ProcessReelLLMWorkflow:
             raise ValueError(
                 "Downloaded reel shortcode did not match the requested reel"
             )
+        if on_downloaded is not None:
+            on_downloaded(shortcode)
 
-        audio_path = settings.audio_storage_path / shortcode / "audio.wav"
+        audio_path = settings.video_storage_path / shortcode / "audio.wav"
         self.media_service.extract_audio(Path(video_path), audio_path)
         return llm_service.translate_audio(audio_path, shortcode)
