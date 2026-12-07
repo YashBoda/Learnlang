@@ -12,6 +12,8 @@ instaloader
 clerk-backend-api
 
 openai
+google-genai
 langchain-google-genai
+langsmith
 
 python-multipart

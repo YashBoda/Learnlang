@@ -27,7 +27,13 @@ from app.services.llm_translation_service import (
 )
 from app.services.url_service import URLService
 from app.workflows.process_reel_nlp import ProcessReelNLPWorkflow
-from app.workflows.process_reel_llm import ProcessReelLLMWorkflow
+from app.workflows.process_reel_llm import (
+    MAX_REEL_DURATION_SECONDS,
+    ProcessReelLLMWorkflow,
+    ReelDurationLimitExceededError,
+    ReelDurationUnavailableError,
+    validate_reel_duration,
+)
 
 
 router = APIRouter(
@@ -61,7 +67,14 @@ def _validate_llm_result(result: Any, status_code: int) -> dict:
     ):
         raise HTTPException(
             status_code=status_code,
-            detail="Cached or processed reel output has an invalid format.",
+            detail={
+                "code": (
+                    "cached_output_invalid"
+                    if status_code == 500
+                    else "processed_output_invalid"
+                ),
+                "message": "Cached or processed reel output has an invalid format.",
+            },
         )
     return result
 
@@ -75,7 +88,10 @@ def _read_cached_llm_result(output_path: Path) -> dict | None:
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(
             status_code=500,
-            detail="Cached reel output could not be read.",
+            detail={
+                "code": "cached_output_unreadable",
+                "message": "Cached reel output could not be read.",
+            },
         ) from exc
 
     return _validate_llm_result(result, status_code=500)
@@ -198,25 +214,41 @@ def translate_reel_with_llm_approach(
     if not url_service.validate(request.url):
         raise HTTPException(
             status_code=400,
-            detail="Unsupported or invalid Instagram URL",
+            detail={
+                "code": "invalid_url",
+                "message": "Unsupported or invalid Instagram URL",
+            },
         )
 
     try:
         shortcode = url_service.get_shortcode(request.url)
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=400,
+            detail={"code": "invalid_url", "message": str(exc)},
+        ) from exc
 
     if not re.fullmatch(r"[A-Za-z0-9_-]+", shortcode):
-        raise HTTPException(status_code=400, detail="Invalid Instagram reel shortcode")
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "code": "invalid_shortcode",
+                "message": "Invalid Instagram reel shortcode",
+            },
+        )
 
     with _lock_reel_processing(db, shortcode):
         output_path = settings.llm_outputs_path / shortcode / "response.json"
         result = _read_cached_llm_result(output_path)
 
+        if result is not None:
+            _validate_llm_reel_duration(shortcode)
+
         if result is None:
             try:
                 result = ProcessReelLLMWorkflow().execute(
                     request.url,
+                    user_id=user.id,
                     on_downloaded=lambda downloaded_shortcode: (
                         _record_downloaded_video(
                             db,
@@ -225,16 +257,74 @@ def translate_reel_with_llm_approach(
                         )
                     ),
                 )
+            except ReelDurationLimitExceededError as exc:
+                raise _reel_duration_limit_http_error(exc) from exc
+            except ReelDurationUnavailableError as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail={
+                        "code": "reel_duration_unavailable",
+                        "message": str(exc),
+                    },
+                ) from exc
             except ValueError as exc:
-                raise HTTPException(status_code=400, detail=str(exc)) from exc
+                raise HTTPException(
+                    status_code=400,
+                    detail={
+                        "code": "invalid_reel_request",
+                        "message": str(exc),
+                    },
+                ) from exc
             except GeminiNotConfiguredError as exc:
-                raise HTTPException(status_code=503, detail=str(exc)) from exc
+                raise HTTPException(
+                    status_code=503,
+                    detail={
+                        "code": "gemini_not_configured",
+                        "message": str(exc),
+                    },
+                ) from exc
             except GeminiResponseError as exc:
-                raise HTTPException(status_code=502, detail=str(exc)) from exc
+                raise HTTPException(
+                    status_code=502,
+                    detail={
+                        "code": "gemini_response_error",
+                        "message": str(exc),
+                    },
+                ) from exc
             result = _validate_llm_result(result, status_code=502)
 
         _record_processed_video(db, user, shortcode, result)
         return result
+
+
+def _validate_llm_reel_duration(shortcode: str) -> None:
+    try:
+        validate_reel_duration(MediaService(), shortcode)
+    except ReelDurationLimitExceededError as exc:
+        raise _reel_duration_limit_http_error(exc) from exc
+    except ReelDurationUnavailableError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail={
+                "code": "reel_duration_unavailable",
+                "message": str(exc),
+            },
+        ) from exc
+
+
+def _reel_duration_limit_http_error(
+    exc: ReelDurationLimitExceededError,
+) -> HTTPException:
+    return HTTPException(
+        status_code=422,
+        detail={
+            "code": "reel_duration_exceeded",
+            "message": (
+                f"Reels must be {MAX_REEL_DURATION_SECONDS} seconds or shorter; "
+                f"this reel is {exc.duration_seconds:g} seconds long."
+            ),
+        },
+    )
 
 
 @router.post("/process-pending")
@@ -284,6 +374,7 @@ def process_pending_reel(
             result = GeminiTranslationService().translate_audio(
                 audio_path,
                 request.shortcode,
+                user.id,
             )
         except subprocess.CalledProcessError as exc:
             raise HTTPException(

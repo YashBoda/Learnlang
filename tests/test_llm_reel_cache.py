@@ -7,8 +7,10 @@ from typing import Callable
 from unittest.mock import Mock, patch
 
 from fastapi import HTTPException
+from fastapi.testclient import TestClient
 from sqlalchemy.dialects import sqlite
 
+from app.auth import require_registered_user
 from app.api.translation_routes import (
     LLMReelTranslationRequest,
     ProcessPendingReelRequest,
@@ -17,9 +19,57 @@ from app.api.translation_routes import (
     process_pending_reel,
     translate_reel_with_llm_approach,
 )
+from app.database import get_db
+from app.main import app
+from app.workflows.process_reel_llm import ReelDurationLimitExceededError
 
 
 class LLMReelCacheTests(unittest.TestCase):
+    def test_request_validation_errors_use_the_standard_error_shape(self) -> None:
+        original_overrides = app.dependency_overrides.copy()
+        app.dependency_overrides[require_registered_user] = lambda: SimpleNamespace(
+            id="user-id"
+        )
+        app.dependency_overrides[get_db] = lambda: Mock()
+        try:
+            response = TestClient(app).post("/translations/llm-approach", json={})
+        finally:
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(original_overrides)
+
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(
+            response.json()["detail"]["code"],
+            "request_validation_error",
+        )
+        self.assertIsInstance(response.json()["detail"]["message"], str)
+        self.assertIn("errors", response.json()["detail"])
+
+    def test_authentication_errors_use_the_standard_error_shape(self) -> None:
+        def reject_user() -> None:
+            raise HTTPException(status_code=403, detail="User is not registered.")
+
+        original_overrides = app.dependency_overrides.copy()
+        app.dependency_overrides[require_registered_user] = reject_user
+        app.dependency_overrides[get_db] = lambda: Mock()
+        try:
+            response = TestClient(app).post(
+                "/translations/llm-approach",
+                json={"url": "https://www.instagram.com/reel/Abc123/"},
+            )
+        finally:
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(original_overrides)
+
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(
+            response.json()["detail"],
+            {
+                "code": "user_not_registered",
+                "message": "User is not registered.",
+            },
+        )
+
     def test_records_downloaded_video_as_stored_and_pending(self) -> None:
         shortcode = "Abc123"
         user = SimpleNamespace(id="user-id")
@@ -138,6 +188,7 @@ class LLMReelCacheTests(unittest.TestCase):
                     "app.api.translation_routes.settings",
                     SimpleNamespace(llm_outputs_path=Path(temp_dir)),
                 ),
+                patch("app.api.translation_routes.MediaService") as media_class,
                 patch(
                     "app.api.translation_routes.ProcessReelLLMWorkflow"
                 ) as workflow,
@@ -148,6 +199,7 @@ class LLMReelCacheTests(unittest.TestCase):
                     "app.api.translation_routes._record_processed_video"
                 ) as record_video,
             ):
+                media_class.return_value.get_reel_duration_seconds.return_value = 12
                 response = translate_reel_with_llm_approach(
                     LLMReelTranslationRequest(
                         url=f"https://www.instagram.com/reel/{shortcode}/"
@@ -160,6 +212,97 @@ class LLMReelCacheTests(unittest.TestCase):
         workflow.assert_not_called()
         lock_reel.assert_called_once_with(db, shortcode)
         record_video.assert_called_once_with(db, user, shortcode, result)
+
+    def test_rejects_cached_reel_over_50_seconds(self) -> None:
+        shortcode = "Abc123"
+        result = {
+            "video": {"language": "Kannada", "duration": 51},
+            "segments": [],
+        }
+        user = SimpleNamespace(id="user-id")
+        db = Mock()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / shortcode / "response.json"
+            output_path.parent.mkdir()
+            output_path.write_text(json.dumps(result), encoding="utf-8")
+
+            with (
+                patch(
+                    "app.api.translation_routes.settings",
+                    SimpleNamespace(llm_outputs_path=Path(temp_dir)),
+                ),
+                patch("app.api.translation_routes.MediaService") as media_class,
+                patch("app.api.translation_routes._lock_reel_processing"),
+                patch(
+                    "app.api.translation_routes.ProcessReelLLMWorkflow"
+                ) as workflow,
+                patch(
+                    "app.api.translation_routes._record_processed_video"
+                ) as record_video,
+            ):
+                media_class.return_value.get_reel_duration_seconds.return_value = 51
+                with self.assertRaises(HTTPException) as error:
+                    translate_reel_with_llm_approach(
+                        LLMReelTranslationRequest(
+                            url=f"https://www.instagram.com/reel/{shortcode}/"
+                        ),
+                        user,
+                        db,
+                    )
+
+        self.assertEqual(error.exception.status_code, 422)
+        self.assertEqual(
+            error.exception.detail,
+            {
+                "code": "reel_duration_exceeded",
+                "message": (
+                    "Reels must be 50 seconds or shorter; "
+                    "this reel is 51 seconds long."
+                ),
+            },
+        )
+        workflow.assert_not_called()
+        record_video.assert_not_called()
+
+    def test_returns_422_when_downloaded_reel_exceeds_50_seconds(self) -> None:
+        shortcode = "Abc123"
+        user = SimpleNamespace(id="user-id")
+        db = Mock()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with (
+                patch(
+                    "app.api.translation_routes.settings",
+                    SimpleNamespace(llm_outputs_path=Path(temp_dir)),
+                ),
+                patch("app.api.translation_routes._lock_reel_processing"),
+                patch(
+                    "app.api.translation_routes.ProcessReelLLMWorkflow"
+                ) as workflow,
+                patch(
+                    "app.api.translation_routes._record_processed_video"
+                ) as record_video,
+            ):
+                workflow.return_value.execute.side_effect = (
+                    ReelDurationLimitExceededError(51)
+                )
+                with self.assertRaises(HTTPException) as error:
+                    translate_reel_with_llm_approach(
+                        LLMReelTranslationRequest(
+                            url=f"https://www.instagram.com/reel/{shortcode}/"
+                        ),
+                        user,
+                        db,
+                    )
+
+        self.assertEqual(error.exception.status_code, 422)
+        self.assertEqual(
+            error.exception.detail["code"],
+            "reel_duration_exceeded",
+        )
+        workflow.return_value.execute.assert_called_once()
+        record_video.assert_not_called()
 
     def test_records_download_before_llm_workflow_completes(self) -> None:
         shortcode = "Abc123"
@@ -189,8 +332,14 @@ class LLMReelCacheTests(unittest.TestCase):
             ):
                 def execute(
                     url: str,
+                    user_id: str,
                     on_downloaded: Callable[[str], None],
                 ) -> dict:
+                    self.assertEqual(
+                        url,
+                        f"https://www.instagram.com/reel/{shortcode}/",
+                    )
+                    self.assertEqual(user_id, user.id)
                     on_downloaded(shortcode)
                     return result
 
@@ -250,6 +399,7 @@ class LLMReelCacheTests(unittest.TestCase):
         llm_service_class.return_value.translate_audio.assert_called_once_with(
             Path("downloads") / shortcode / "audio.wav",
             shortcode,
+            user.id,
         )
         workflow_class.assert_not_called()
         record_video.assert_called_once_with(db, user, shortcode, result)

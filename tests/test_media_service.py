@@ -1,13 +1,43 @@
+import base64
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urlencode
 from unittest.mock import MagicMock, Mock, patch
 
 from app.services.media_service import MediaService
 
 
 class MediaServiceTests(unittest.TestCase):
+    def test_reads_duration_from_encoded_stream_metadata(self) -> None:
+        shortcode = "DgCDk2jKrA1"
+        stream_metadata = base64.urlsafe_b64encode(
+            json.dumps({"duration_s": 51}).encode("utf-8")
+        ).decode("ascii").rstrip("=")
+        info = {
+            "formats": [
+                {"url": f"https://cdn.example/video.mp4?{urlencode({'efg': stream_metadata})}"}
+            ]
+        }
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            video_storage_path = Path(temp_dir)
+            info_path = (
+                video_storage_path / shortcode / f"{shortcode}.info.json"
+            )
+            info_path.parent.mkdir()
+            info_path.write_text(json.dumps(info), encoding="utf-8")
+
+            with patch(
+                "app.services.media_service.settings",
+                SimpleNamespace(video_storage_path=video_storage_path),
+            ):
+                duration = MediaService().get_reel_duration_seconds(shortcode)
+
+        self.assertEqual(duration, 51)
+
     def test_download_reel_uses_yt_dlp_and_returns_the_downloaded_file(self) -> None:
         shortcode = "DgCDk2jKrA1"
         url = f"https://www.instagram.com/reel/{shortcode}/?dmpr=example"

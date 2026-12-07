@@ -1,6 +1,10 @@
+import base64
+import json
+import math
+import re
 import subprocess
 from pathlib import Path
-import re
+from urllib.parse import parse_qs, urlsplit
 
 import yt_dlp
 
@@ -8,6 +12,68 @@ from app.config import settings
 
 
 class MediaService:
+
+    def get_reel_duration_seconds(self, shortcode: str) -> float | None:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", shortcode):
+            raise ValueError("Invalid Instagram reel shortcode")
+
+        video_storage_path = settings.video_storage_path.resolve()
+        info_path = (
+            video_storage_path / shortcode / f"{shortcode}.info.json"
+        ).resolve()
+        try:
+            info_path.relative_to(video_storage_path)
+        except ValueError as exc:
+            raise ValueError("Invalid reel metadata path") from exc
+
+        try:
+            info = json.loads(info_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        if not isinstance(info, dict):
+            return None
+
+        durations = []
+        top_level_duration = self._valid_duration(info.get("duration"))
+        if top_level_duration is not None:
+            durations.append(top_level_duration)
+
+        formats = info.get("formats")
+        if isinstance(formats, list):
+            for format_info in formats:
+                if not isinstance(format_info, dict):
+                    continue
+                url = format_info.get("url")
+                if not isinstance(url, str):
+                    continue
+                efg_values = parse_qs(urlsplit(url).query).get("efg", [])
+                for efg in efg_values:
+                    try:
+                        decoded_efg = base64.urlsafe_b64decode(
+                            efg + "=" * (-len(efg) % 4)
+                        ).decode("utf-8")
+                        stream_info = json.loads(decoded_efg)
+                    except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+                        continue
+                    if isinstance(stream_info, dict):
+                        duration = self._valid_duration(
+                            stream_info.get("duration_s")
+                        )
+                        if duration is not None:
+                            durations.append(duration)
+
+        return max(durations) if durations else None
+
+    @staticmethod
+    def _valid_duration(value: object) -> float | None:
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+            and value >= 0
+        ):
+            return float(value)
+        return None
 
     def download_reel(self, url: str) -> tuple[str, str, str]:
 

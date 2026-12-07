@@ -11,6 +11,23 @@ class Settings(BaseSettings):
     NGROK_AUTH_TOKEN: str | None = None
     CLERK_SECRET_KEY: str | None = None
     CLERK_JWT_KEY: str | None = None
+    LANGSMITH_TRACING: bool = False
+    LANGSMITH_API_KEY: str | None = None
+    LANGSMITH_ENDPOINT: str | None = None
+    LANGSMITH_PROJECT: str = "default"
+    LANGSMITH_USER_ID_HASH_KEY: str | None = None
+    GEMINI_TEXT_INPUT_USD_PER_MILLION_TOKENS: float | None = Field(
+        default=None,
+        ge=0,
+    )
+    GEMINI_AUDIO_INPUT_USD_PER_MILLION_TOKENS: float | None = Field(
+        default=None,
+        ge=0,
+    )
+    GEMINI_OUTPUT_USD_PER_MILLION_TOKENS: float | None = Field(
+        default=None,
+        ge=0,
+    )
 
     VIDEO_STORAGE_PATH: str = "./downloads"
     AUDIO_STORAGE_PATH: str = "./storage/audio"

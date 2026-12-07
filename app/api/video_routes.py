@@ -171,7 +171,7 @@ def get_processed_reels(
                 ),
                 "language": video.language,
                 "thumbnail_url": (
-                    f"https://unprofessional-perceptively-sue.ngrok-free.dev/videos/thumbnails/{video.shortcode}"
+                    f"https://showy-defendant-speller.ngrok-free.dev/videos/thumbnails/{video.shortcode}"
                     if thumbnail_path is not None
                     else None
                 ),
