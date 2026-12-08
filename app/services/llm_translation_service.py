@@ -26,8 +26,9 @@ SHORTCODE_PATTERN = re.compile(r"[A-Za-z0-9_-]+")
 
 
 PROMPT = """
-You are an Indian-language learning assistant. Analyze the provided audio and
-return only valid JSON with this exact structure:
+You are an Indian-language learning assistant. Analyze the provided audio
+and return only valid JSON with this exact structure:
+
 {
   "video": {"language": "string", "duration": 0.0},
   "segments": [
@@ -35,23 +36,47 @@ return only valid JSON with this exact structure:
       "start": 0.0,
       "end": 0.0,
       "local": {"script": "string", "romanized": "string"},
-      "english": "string",
-      "words": [
-        {"local": "string", "romanized": "string", "english": "string"}
-      ]
+      "english": "string"
+    }
+  ],
+  "vocabulary": [
+    {
+      "local": "string",
+      "romanized": "string",
+      "english": "string"
     }
   ]
 }
 
-Identify the language from the audio, transcribe speech in its native script,
-romanize that transcription, and translate each segment naturally into English.
-Include word-level local, romanized, and English meanings in spoken order.
-Use accurate speech timestamps and the audio duration in seconds. Ignore
-silence and non-speech sounds. Do not invent unclear speech. The top-level
-"video" field is required for application compatibility even though the input
-is audio. Return JSON only, without Markdown or other text.
-"""
+Identify the spoken language, transcribe speech in its native script,
+romanize it, and translate each segment naturally into English.
+Use accurate timestamps and total audio duration in seconds.
+Ignore silence and non-speech sounds. Do not invent unclear speech.
 
+Create one consolidated vocabulary list containing all unique words
+and meaningful expressions from the entire audio. Include each entry
+only once, preserving the order of its first occurrence. Do not repeat
+vocabulary across segments.
+
+Preserve the exact grammatical form of words as spoken, especially
+verbs. Do not convert verbs into dictionary, root, or infinitive forms.
+English translations must reflect the original tense, aspect, mood,
+person, number, gender, and contextual meaning wherever applicable.
+
+When a local word requires multiple English words to convey its actual
+meaning, combine them into a single vocabulary entry. Similarly,
+combine multiple local words when they form a meaningful expression
+or grammatical unit that cannot be translated accurately word by word.
+Avoid splitting expressions in ways that distort their meaning.
+
+Keep genuinely different grammatical forms or contextual meanings as
+separate vocabulary entries when necessary, even if their local forms
+or English translations are similar.
+
+The top-level "video" field is required for application compatibility
+even though the input is audio. Return valid JSON only, without
+Markdown, explanations, or additional fields.
+"""
 
 class GeminiNotConfiguredError(RuntimeError):
     pass
@@ -72,6 +97,7 @@ def _get_langsmith_client(api_key: str) -> Client:
 def _langsmith_run_name(
     shortcode: str,
     duration_seconds: int | float | None = None,
+    name_suffix: str | None = None,
 ) -> str:
     duration_prefix = ""
     if (
@@ -84,6 +110,9 @@ def _langsmith_run_name(
         duration_prefix = (
             f"[{total_seconds // 60:02d}:{total_seconds % 60:02d}] "
         )
+
+    if name_suffix is not None:
+        return f"{duration_prefix}{name_suffix}"
 
     fallback_name = f"{duration_prefix}Gemini audio translation: {shortcode}"
     if not SHORTCODE_PATTERN.fullmatch(shortcode):
@@ -156,6 +185,10 @@ class GeminiTranslationService:
         audio_path: Path,
         shortcode: str,
         user_id: UUID | str,
+        *,
+        langsmith_inputs: dict[str, Any] | None = None,
+        langsmith_name_suffix: str | None = None,
+        output_directory: Path | None = None,
     ) -> dict[str, Any]:
         audio_path = Path(audio_path)
         if not audio_path.is_file():
@@ -210,7 +243,12 @@ class GeminiTranslationService:
                 raise GeminiResponseError("Gemini returned an empty response.")
 
             translated_json = self._parse_response(response_text)
-            response_path = settings.llm_outputs_path / shortcode / "response.json"
+            output_root = (
+                output_directory
+                if output_directory is not None
+                else settings.llm_outputs_path
+            )
+            response_path = output_root / shortcode / "response.json"
             response_path.parent.mkdir(parents=True, exist_ok=True)
             response_path.write_text(
                 json.dumps(translated_json, indent=2, ensure_ascii=False),
@@ -318,6 +356,8 @@ class GeminiTranslationService:
                 status=status,
                 error_message=error_message,
                 model_name=model_name,
+                langsmith_inputs=langsmith_inputs,
+                langsmith_name_suffix=langsmith_name_suffix,
             )
 
     @staticmethod
@@ -415,6 +455,8 @@ class GeminiTranslationService:
         status: str,
         error_message: str | None,
         model_name: str,
+        langsmith_inputs: dict[str, Any] | None = None,
+        langsmith_name_suffix: str | None = None,
     ) -> None:
         if not getattr(settings, "LANGSMITH_TRACING", False):
             return
@@ -458,9 +500,17 @@ class GeminiTranslationService:
             _get_langsmith_client(api_key).create_run(
                 id=uuid4(),
                 project_name=getattr(settings, "LANGSMITH_PROJECT", "default"),
-                name=_langsmith_run_name(shortcode, duration_seconds),
+                name=_langsmith_run_name(
+                    shortcode,
+                    duration_seconds,
+                    name_suffix=langsmith_name_suffix,
+                ),
                 run_type="llm",
-                inputs={"shortcode": shortcode},
+                inputs=(
+                    langsmith_inputs
+                    if langsmith_inputs is not None
+                    else {"shortcode": shortcode}
+                ),
                 outputs={"video_language": language},
                 error=error_message,
                 start_time=start_time,
