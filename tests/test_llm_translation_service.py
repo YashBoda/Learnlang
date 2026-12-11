@@ -85,7 +85,8 @@ class GeminiTranslationServiceTests(unittest.TestCase):
             root = Path(temp_dir)
             audio_path = root / "audio.wav"
             audio_path.write_bytes(b"audio")
-            output_path = root / "output"
+            output_path = root / "prompt-test-output"
+            default_output_path = root / "default-output"
             video_storage_path = root / "downloads"
             info_path = (
                 video_storage_path
@@ -99,7 +100,7 @@ class GeminiTranslationServiceTests(unittest.TestCase):
             )
             fake_settings = SimpleNamespace(
                 gemini_api_key_2_2="test-key",
-                llm_outputs_path=output_path,
+                llm_outputs_path=default_output_path,
                 video_storage_path=video_storage_path,
                 LANGSMITH_TRACING=True,
                 LANGSMITH_API_KEY="langsmith-test-key",
@@ -124,6 +125,9 @@ class GeminiTranslationServiceTests(unittest.TestCase):
                     audio_path,
                     "testShortcode",
                     "db-user-id",
+                    langsmith_inputs={"prompt": "test prompt"},
+                    langsmith_name_suffix="testShortcode",
+                    output_directory=output_path,
                 )
 
             self.assertEqual(result, response_json)
@@ -135,13 +139,14 @@ class GeminiTranslationServiceTests(unittest.TestCase):
                 ),
                 response_json,
             )
+            self.assertFalse(default_output_path.exists())
             trace = langsmith_client.create_run.call_args.kwargs
             metadata = trace["extra"]["metadata"]
             self.assertEqual(
                 trace["name"],
-                "[00:02] Reel description from metadata",
+                "[00:02] testShortcode",
             )
-            self.assertEqual(trace["inputs"], {"shortcode": "testShortcode"})
+            self.assertEqual(trace["inputs"], {"prompt": "test prompt"})
             self.assertEqual(metadata["model"], "gemini-3.1-flash-lite")
             self.assertEqual(metadata["total_input_tokens"], 12)
             self.assertNotIn("input_tokens", metadata)
