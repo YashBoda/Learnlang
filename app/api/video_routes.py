@@ -1,4 +1,5 @@
 import json
+import math
 import re
 from pathlib import Path
 from typing import Annotated
@@ -121,6 +122,18 @@ def _read_reel_info(shortcode: str) -> dict[str, object]:
     return info
 
 
+def _read_video_duration(info: dict[str, object]) -> float | None:
+    duration = info.get("duration")
+    if (
+        isinstance(duration, (int, float))
+        and not isinstance(duration, bool)
+        and math.isfinite(duration)
+        and duration >= 0
+    ):
+        return float(duration)
+    return None
+
+
 @router.get("/processed-reels")
 def get_processed_reels(
     user: Annotated[User, Depends(require_registered_user)],
@@ -169,6 +182,7 @@ def get_processed_reels(
                     and not isinstance(info.get("like_count"), bool)
                     else None
                 ),
+                "duration": _read_video_duration(info),
                 "language": video.language,
                 "thumbnail_url": (
                     f"https://showy-defendant-speller.ngrok-free.dev/videos/thumbnails/{video.shortcode}"

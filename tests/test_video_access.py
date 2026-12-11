@@ -13,12 +13,33 @@ from app.api.video_routes import (
     delete_processed_reel,
     get_llm_output,
     get_processed_reels,
+    ProcessVideoRequest,
+    process_video,
     serve_video,
     serve_video_thumbnail,
 )
 
 
 class VideoAccessTests(unittest.TestCase):
+    def test_process_response_includes_video_duration(self) -> None:
+        translated_result = {
+            "video": {"language": "Kannada", "duration": 12.5},
+            "segments": [],
+        }
+
+        with patch(
+            "app.api.video_routes.ProcessVideoWorkflow"
+        ) as workflow_class:
+            workflow_class.return_value.execute.return_value = translated_result
+            response = process_video(
+                ProcessVideoRequest(
+                    user_id=uuid4(),
+                    url="https://www.instagram.com/reel/Abc123/",
+                )
+            )
+
+        self.assertEqual(response["video"]["duration"], 12.5)
+
     def test_lists_processed_reel_metadata_and_thumbnail(self) -> None:
         user = SimpleNamespace(id=uuid4())
         db = Mock()
@@ -35,6 +56,7 @@ class VideoAccessTests(unittest.TestCase):
                         "description": "Reel description",
                         "channel": "creator",
                         "like_count": 123,
+                        "duration": 12.5,
                     }
                 ),
                 encoding="utf-8",
@@ -62,6 +84,7 @@ class VideoAccessTests(unittest.TestCase):
                         "description": "Reel description",
                         "channel": "creator",
                         "like_count": 123,
+                        "duration": 12.5,
                         "language": "Kannada",
                         "thumbnail_url": "/videos/thumbnails/Abc123",
                     }
@@ -77,6 +100,24 @@ class VideoAccessTests(unittest.TestCase):
         response = get_processed_reels(user, db)
 
         self.assertEqual(response, {"reels": []})
+
+    def test_includes_duration_when_listing_processed_reels(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalars.return_value.all.return_value = [
+            SimpleNamespace(shortcode="Abc123", language="Kannada")
+        ]
+
+        with patch(
+            "app.api.video_routes._read_reel_info",
+            return_value={"duration": 12.5},
+        ), patch(
+            "app.api.video_routes.find_video_thumbnail",
+            return_value=None,
+        ):
+            response = get_processed_reels(user, db)
+
+        self.assertEqual(response["reels"][0]["duration"], 12.5)
 
     def test_deletes_only_the_authenticated_users_reel_association(self) -> None:
         user = SimpleNamespace(id=uuid4())
