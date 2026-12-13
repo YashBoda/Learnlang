@@ -1,0 +1,302 @@
+{
+  "video": {
+    "language": "Tamil",
+    "duration": 39.0
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.8,
+      "local": {
+        "script": "பாரத பிரதமர் நரேந்திர மோடி வந்து ஹிந்திக்காரர் அல்ல.",
+        "romanized": "Baaratha prathamar Narendra Modi vanthu Hindi kaarar alla."
+      },
+      "english": "Indian Prime Minister Narendra Modi is not a Hindi speaker."
+    },
+    {
+      "start": 3.3,
+      "end": 6.7,
+      "local": {
+        "script": "அவர் ஒரு குஜராத்தி, குஜராத் மண்ணைச் சேர்ந்தவர்.",
+        "romanized": "Avar oru Gujarathi, Gujarat mannai sernthavar."
+      },
+      "english": "He is a Gujarati, someone who belongs to the soil of Gujarat."
+    },
+    {
+      "start": 6.7,
+      "end": 12.2,
+      "local": {
+        "script": "ஆனா ஹிந்தி பயங்கரமா கத்துக்கிட்டாரு, ஹிந்தில வந்து பயங்கரமான ஓரேட்டரா மாறிட்டாரு, பெரிய பேச்சாளரா மாறிட்டாரு.",
+        "romanized": "Aana Hindi bayangarama kathukittaru, Hindila vanthu bayangaramaana orator-a maarittaru, periya pechaalara maarittaru."
+      },
+      "english": "But he learned Hindi tremendously, he became a tremendous orator in Hindi, he became a great speaker."
+    },
+    {
+      "start": 12.2,
+      "end": 17.5,
+      "local": {
+        "script": "அவர் சொல்லுகிறார், ஹிந்தி மட்டும் நான் கத்துக்கலைன்னா நான் என்ன ஆயிருப்பேன்னே தெரியாதுன்றார்.",
+        "romanized": "Avar sollugiraar, Hindi mattum naan kathukalaina naan enna aayirupenne theriyaathundraar."
+      },
+      "english": "He says, if I hadn't learned Hindi, I don't know what I would have become."
+    },
+    {
+      "start": 17.8,
+      "end": 23.5,
+      "local": {
+        "script": "ஏன்னா ஹிந்தி கத்துக்கிட்டனாலதான் வட மாநிலங்கள்ல எல்லா இடங்களிலும் அவரால பிரச்சாரம் பண்ண முடியுது, அந்த மக்களுடைய ஓட்டை வாங்க முடியுது புரியுதுங்களா?",
+        "romanized": "Yenna Hindi kathukittanaalthaan vada maanilangal-la ella idangalilum avaraala prachaaram panna mudiyuthu, antha makkaludaiya votta vaanga mudiyuthu puriyuthungala?"
+      },
+      "english": "Because only by learning Hindi, he is able to campaign in all places in the northern states, and is able to get the votes of those people, do you understand?"
+    },
+    {
+      "start": 23.8,
+      "end": 29.8,
+      "local": {
+        "script": "அப்ப நம்ம நம்ம தமிழ்நாட்டுக்கு வரும்போது அவங்க என்ன சொல்றாங்க, நரேந்திர மோடியோ, அமித் ஷாவோ, ராகுல் காந்தியோ வந்த உடனே என்ன சொல்றாங்க, சாரி.",
+        "romanized": "Appa namma namma Tamilnaattukku varumbothu avanga enna solraanga, Narendra Modiyo, Amit Shah-vo, Rahul Gandhiyo vanthodane enna solraanga, sorry."
+      },
+      "english": "So when they come to our Tamil Nadu, what do they say, whether it's Narendra Modi, Amit Shah, or Rahul Gandhi, as soon as they arrive, what do they say, sorry."
+    },
+    {
+      "start": 30.0,
+      "end": 34.0,
+      "local": {
+        "script": "ஒரு அற்புதமான உங்களுடைய தாய்மொழியாக இருக்கக்கூடிய தமிழை என்னால பேச முடியலை, என்னை மன்னிச்சுக்கோங்கன்றாங்க.",
+        "romanized": "Oru arputhamaana ungaludaiya thaaimozhiyaaga irukkakkoodiya Thamizhai ennaala pesa mudiyalai, ennai mannichukkongandraanga."
+      },
+      "english": "I am unable to speak your wonderful mother tongue, Tamil, please forgive me, they say."
+    },
+    {
+      "start": 34.0,
+      "end": 38.8,
+      "local": {
+        "script": "அவங்களுக்கு பக்கத்துல ஒரு டிரான்ஸ்லேட்டர் தேவைப்படுது, அதனால என்ன ஆகுது நம்மளால கனெக்ட் பண்ணிக்க முடியலை அவங்களுக்கு புரியுதுங்களா?",
+        "romanized": "Avangalukku pakkathula oru translator thevaipaduthu, athanaala enna aaguthu nammalaala connect pannikka mudiyalai avangalukku puriyuthungala?"
+      },
+      "english": "They need a translator by their side, so what happens is we are unable to connect with them, do you understand?"
+    }
+  ],
+  "vocabulary": [
+    {
+      "local": "பாரத பிரதமர்",
+      "romanized": "Baaratha prathamar",
+      "english": "Indian Prime Minister"
+    },
+    {
+      "local": "ஹிந்திக்காரர்",
+      "romanized": "Hindi kaarar",
+      "english": "Hindi speaker"
+    },
+    {
+      "local": "அல்ல",
+      "romanized": "alla",
+      "english": "not"
+    },
+    {
+      "local": "அவர்",
+      "romanized": "Avar",
+      "english": "he"
+    },
+    {
+      "local": "குஜராத்தி",
+      "romanized": "Gujarathi",
+      "english": "Gujarati"
+    },
+    {
+      "local": "மண்ணைச் சேர்ந்தவர்",
+      "romanized": "mannai sernthavar",
+      "english": "someone who belongs to the soil"
+    },
+    {
+      "local": "ஆனா",
+      "romanized": "Aana",
+      "english": "but"
+    },
+    {
+      "local": "பயங்கரமா",
+      "romanized": "bayangarama",
+      "english": "tremendously"
+    },
+    {
+      "local": "கத்துக்கிட்டாரு",
+      "romanized": "kathukittaru",
+      "english": "learned"
+    },
+    {
+      "local": "ஓரேட்டரா",
+      "romanized": "orator-a",
+      "english": "orator"
+    },
+    {
+      "local": "மாறிட்டாரு",
+      "romanized": "maarittaru",
+      "english": "became"
+    },
+    {
+      "local": "பெரிய பேச்சாளரா",
+      "romanized": "periya pechaalara",
+      "english": "great speaker"
+    },
+    {
+      "local": "சொல்லுகிறார்",
+      "romanized": "sollugiraar",
+      "english": "says"
+    },
+    {
+      "local": "மட்டும்",
+      "romanized": "mattum",
+      "english": "only"
+    },
+    {
+      "local": "கத்துக்கலைன்னா",
+      "romanized": "kathukalaina",
+      "english": "if I hadn't learned"
+    },
+    {
+      "local": "என்ன ஆயிருப்பேன்னே தெரியாதுன்றார்",
+      "romanized": "enna aayirupenne theriyaathundraar",
+      "english": "he says I don't know what I would have become"
+    },
+    {
+      "local": "ஏன்னா",
+      "romanized": "Yenna",
+      "english": "because"
+    },
+    {
+      "local": "கத்துக்கிட்டனாலதான்",
+      "romanized": "kathukittanaalthaan",
+      "english": "only by learning"
+    },
+    {
+      "local": "வட மாநிலங்கள்ல",
+      "romanized": "vada maanilangal-la",
+      "english": "in the northern states"
+    },
+    {
+      "local": "எல்லா இடங்களிலும்",
+      "romanized": "ella idangalilum",
+      "english": "in all places"
+    },
+    {
+      "local": "அவரால",
+      "romanized": "avaraala",
+      "english": "he is able to"
+    },
+    {
+      "local": "பிரச்சாரம் பண்ண",
+      "romanized": "prachaaram panna",
+      "english": "campaign"
+    },
+    {
+      "local": "முடியுது",
+      "romanized": "mudiyuthu",
+      "english": "is able to"
+    },
+    {
+      "local": "அந்த மக்களுடைய",
+      "romanized": "antha makkaludaiya",
+      "english": "those people's"
+    },
+    {
+      "local": "ஓட்டை வாங்க",
+      "romanized": "votta vaanga",
+      "english": "get the votes"
+    },
+    {
+      "local": "புரியுதுங்களா",
+      "romanized": "puriyuthungala",
+      "english": "do you understand"
+    },
+    {
+      "local": "அப்ப",
+      "romanized": "Appa",
+      "english": "so"
+    },
+    {
+      "local": "நம்ம",
+      "romanized": "namma",
+      "english": "our"
+    },
+    {
+      "local": "தமிழ்நாட்டுக்கு",
+      "romanized": "Tamilnaattukku",
+      "english": "to Tamil Nadu"
+    },
+    {
+      "local": "வரும்போது",
+      "romanized": "varumbothu",
+      "english": "when coming"
+    },
+    {
+      "local": "அவங்க",
+      "romanized": "avanga",
+      "english": "they"
+    },
+    {
+      "local": "என்ன சொல்றாங்க",
+      "romanized": "enna solraanga",
+      "english": "what do they say"
+    },
+    {
+      "local": "வந்த உடனே",
+      "romanized": "vanthodane",
+      "english": "as soon as they arrive"
+    },
+    {
+      "local": "சாரி",
+      "romanized": "sorry",
+      "english": "sorry"
+    },
+    {
+      "local": "ஒரு அற்புதமான",
+      "romanized": "oru arputhamaana",
+      "english": "a wonderful"
+    },
+    {
+      "local": "உங்களுடைய தாய்மொழியாக இருக்கக்கூடிய",
+      "romanized": "ungaludaiya thaaimozhiyaaga irukkakkoodiya",
+      "english": "that is your mother tongue"
+    },
+    {
+      "local": "தமிழை",
+      "romanized": "Thamizhai",
+      "english": "Tamil"
+    },
+    {
+      "local": "என்னால பேச முடியலை",
+      "romanized": "ennaala pesa mudiyalai",
+      "english": "I am unable to speak"
+    },
+    {
+      "local": "என்னை மன்னிச்சுக்கோங்கன்றாங்க",
+      "romanized": "ennai mannichukkongandraanga",
+      "english": "they say please forgive me"
+    },
+    {
+      "local": "அவங்களுக்கு பக்கத்துல",
+      "romanized": "avangalukku pakkathula",
+      "english": "by their side"
+    },
+    {
+      "local": "டிரான்ஸ்லேட்டர்",
+      "romanized": "translator",
+      "english": "translator"
+    },
+    {
+      "local": "தேவைப்படுது",
+      "romanized": "thevaipaduthu",
+      "english": "is needed"
+    },
+    {
+      "local": "அதனால என்ன ஆகுது",
+      "romanized": "athanaala enna aaguthu",
+      "english": "so what happens"
+    },
+    {
+      "local": "நம்மளால கனெக்ட் பண்ணிக்க முடியலை",
+      "romanized": "nammalaala connect pannikka mudiyalai",
+      "english": "we are unable to connect"
+    }
+  ]
+}

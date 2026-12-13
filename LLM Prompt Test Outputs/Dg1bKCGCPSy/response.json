@@ -1,0 +1,567 @@
+{
+  "video": {
+    "language": "Gujarati",
+    "duration": 160.0
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.5,
+      "local": {
+        "script": "નમસ્કારમ કૃષ્ણા.",
+        "romanized": "Namaskaram Krishna."
+      },
+      "english": "Greetings, Krishna."
+    },
+    {
+      "start": 1.5,
+      "end": 3.8,
+      "local": {
+        "script": "કોઈ અધિકારી પાસે કેટલી સત્તા હોવી જોઈએ?",
+        "romanized": "Koi adhikari pase ketli satta hovi joie?"
+      },
+      "english": "How much power should an official have?"
+    },
+    {
+      "start": 3.8,
+      "end": 6.5,
+      "local": {
+        "script": "એ વહીવટી અધિકારી હોય કે પછી પોલીસ અધિકારી.",
+        "romanized": "E vahivati adhikari hoy ke pachi police adhikari."
+      },
+      "english": "Whether it is an administrative official or a police official."
+    },
+    {
+      "start": 6.5,
+      "end": 14.5,
+      "local": {
+        "script": "એટલી સત્તા કે તે કાયદાનું પાલન કરાવી શકે કે પછી એટલી કે કાયદાના નામે બેફામ બનીને કોઈનો અવાજ જ દબાવી દે.",
+        "romanized": "Etli satta ke te kaydanu palan karavi sake ke pachi etli ke kaydana name befam banine koino avaj j dabavi de."
+      },
+      "english": "Enough power to enforce the law, or enough to become reckless in the name of the law and suppress someone's voice?"
+    },
+    {
+      "start": 16.0,
+      "end": 22.5,
+      "local": {
+        "script": "આ અધિકારીઓ, આ વ્યક્તિઓ જ્યારે આ ક્ષેત્રમાં આવવા તૈયારી કરતા હોય ત્યારે તેમને જનતાની સેવાનો અભિગમ શીખવાડાતો હોય છે.",
+        "romanized": "Aa adhikario, aa vyaktio jyare aa kshetr ma avva taiyari karta hoy tyare temne jantani sevano abhigam shikhvadato hoy che."
+      },
+      "english": "When these officials, these individuals prepare to enter this field, they are taught the approach of serving the public."
+    },
+    {
+      "start": 22.5,
+      "end": 28.0,
+      "local": {
+        "script": "જેની પરીક્ષાઓ આપે છે, એના નામમાં પણ પબ્લિક સર્વિસ કમિશન છે, જાહેર સેવા આયોગ.",
+        "romanized": "Jeni parikshao ape che, ena nam ma pan public service commission che, jaher seva ayog."
+      },
+      "english": "They take exams for it, and even in its name, there is 'Public Service Commission', the Public Service Commission."
+    },
+    {
+      "start": 28.0,
+      "end": 31.5,
+      "local": {
+        "script": "સેવા શબ્દ છે, નિરંકુશતા નહીં.",
+        "romanized": "Seva shabd che, nirankushta nahi."
+      },
+      "english": "The word is 'service', not 'tyranny'."
+    },
+    {
+      "start": 32.0,
+      "end": 39.5,
+      "local": {
+        "script": "શું થાય જ્યારે સત્તાની ખુરશી પર બેઠેલી વ્યક્તિ પોતાની અંગત વિચારધારા, પોતાની પસંદ અને નાપસંદને સરકારી આદેશ બનાવી દે.",
+        "romanized": "Shu thay jyare sattani khursi par betheli vyakti potani angat vichardhara, potani pasand ane napasand ne sarkari adesh banavi de."
+      },
+      "english": "What happens when a person sitting in a chair of power makes their personal ideology, their likes and dislikes, a government order?"
+    },
+    {
+      "start": 40.5,
+      "end": 44.5,
+      "local": {
+        "script": "આ વાત કોઈ રાજકીય પક્ષે નહીં, અલાહાબાદ હાઈકોર્ટે પોતાના ચુકાદામાં કરી છે.",
+        "romanized": "Aa vat koi rajkiya pakshe nahi, Allahabad high court e potana chukada ma kari che."
+      },
+      "english": "This was not said by any political party, but by the Allahabad High Court in its verdict."
+    },
+    {
+      "start": 46.0,
+      "end": 49.0,
+      "local": {
+        "script": "ગૌતમ બુદ્ધ નગરના જિલ્લા મેજિસ્ટ્રેટ છે, મેધા રૂપમ.",
+        "romanized": "Gautam Buddha Nagar na jilla magistrate che, Medha Rupam."
+      },
+      "english": "The District Magistrate of Gautam Buddha Nagar is Medha Rupam."
+    },
+    {
+      "start": 49.0,
+      "end": 53.0,
+      "local": {
+        "script": "આ કેસ છે નોઈડાના 61 વર્ષીય પત્રકાર સત્યમ વર્માનો.",
+        "romanized": "Aa case che Noida na 61 varshiya patrakar Satyam Verma no."
+      },
+      "english": "This case is of 61-year-old Noida journalist Satyam Verma."
+    },
+    {
+      "start": 54.0,
+      "end": 63.0,
+      "local": {
+        "script": "એપ્રિલમાં નોઈડામાં થયેલ શ્રમિકોના વિરોધ પ્રદર્શનના મામલે સત્યમ વર્માની એનએસએ એટલે કે નેશનલ સિક્યોરિટી એક્ટ, રાષ્ટ્રીય સુરક્ષા કાયદા હેઠળ અટકાયત કરાઈ હતી.",
+        "romanized": "April ma Noida ma thayel shramiko na virodh pradarshan na mamle Satyam Verma ni NSA etle ke National Security Act, rashtriya suraksha kayda hethal atkayat karai hati."
+      },
+      "english": "In April, Satyam Verma was detained under the NSA, that is, the National Security Act, the National Security Law, in the matter of the workers' protest in Noida."
+    },
+    {
+      "start": 63.5,
+      "end": 69.0,
+      "local": {
+        "script": "તેમના પર આરોપ હતો કે તેઓ દેશભરમાં શ્રમિકોમાં અશાંતિ ફેલાવવાનો પ્રયાસ કરી રહ્યા હતા.",
+        "romanized": "Temna par arop hato ke teo deshbharna shramiko ma ashanti felavvano prayas kari rahya hata."
+      },
+      "english": "He was accused of trying to spread unrest among workers across the country."
+    },
+    {
+      "start": 69.5,
+      "end": 73.0,
+      "local": {
+        "script": "પણ 10 ડિસેમ્બરે અલાહાબાદ હાઈકોર્ટે અટકાયતને રદ કરી દીધી.",
+        "romanized": "Pan 10 December e Allahabad high court e atkayat ne rad kari didhi."
+      },
+      "english": "But on December 10, the Allahabad High Court quashed the detention."
+    },
+    {
+      "start": 73.5,
+      "end": 78.5,
+      "local": {
+        "script": "કારણ કે પત્રકાર એ સમયે નોઈડાથી 500 કિલોમીટર દૂર લખનૌમાં હતા.",
+        "romanized": "Karan ke patrakar e samaye Noida thi 500 kilometer dur Lucknow ma hata."
+      },
+      "english": "Because the journalist was in Lucknow, 500 kilometers away from Noida at that time."
+    },
+    {
+      "start": 79.5,
+      "end": 83.0,
+      "local": {
+        "script": "પણ અહીંયા જજે કહેલા એ શબ્દો ખૂબ મહત્વના છે, એ ચુકાદાના.",
+        "romanized": "Pan ahiyya jaje kahela e shabdo khub mahatvana che, e chukada na."
+      },
+      "english": "But the words said by the judge here are very important, of that verdict."
+    },
+    {
+      "start": 83.0,
+      "end": 88.0,
+      "local": {
+        "script": "એની શરૂઆતમાં 'હાઉ ડેમોક્રેસીસ ડાય', લોકતંત્ર કેવી રીતે મરી જાય છે.",
+        "romanized": "Eni sharuat ma 'How Democracies Die', loktantra kevi rite mari jay che."
+      },
+      "english": "At the beginning of it, 'How Democracies Die', how democracy dies."
+    },
+    {
+      "start": 88.0,
+      "end": 91.0,
+      "local": {
+        "script": "એ પુસ્તકના શબ્દો કોટ કર્યા છે.",
+        "romanized": "E pustak na shabdo quote karya che."
+      },
+      "english": "The words of that book have been quoted."
+    },
+    {
+      "start": 91.0,
+      "end": 95.0,
+      "local": {
+        "script": "લોકશાહી કેવી રીતે ખતમ થાય છે તેની સૌથી મોટી વડંબના એ છે.",
+        "romanized": "Lokshahi kevi rite khatam thay che teni sauthi moti vadambana e che."
+      },
+      "english": "The biggest irony of how democracy ends is this."
+    },
+    {
+      "start": 95.0,
+      "end": 100.0,
+      "local": {
+        "script": "કે ઘણીવાર લોકશાહીની રક્ષા કરવાના નામે જ તેને નબળી પાડવામાં આવે છે.",
+        "romanized": "Ke ghanivar lokshahi ni raksha karvana name j tene nabli padvama ave che."
+      },
+      "english": "That often, in the name of protecting democracy, it is weakened."
+    },
+    {
+      "start": 101.0,
+      "end": 111.0,
+      "local": {
+        "script": "સરમુખત્યાર બનવાની ઈચ્છા ધરાવતા લોકો ઘણીવાર આર્થિક કટોકટી, કુદરતી આપત્તો અને ખાસ કરીને સુરક્ષાના જોખમોને લોકશાહી વિરોધી પગલાં ભરવાના બહાના તરીકે ઉપયોગમાં લે છે.",
+        "romanized": "Sarmukhtyar banvani ichha dharavta loko ghanivar arthik katokati, kudrati aapatto ane khas karine suraksha na jokhamo ne lokshahi virodhi pagla bharvana bahana tarike upyog ma le che."
+      },
+      "english": "People who wish to become dictators often use economic crises, natural disasters, and especially security risks as excuses to take anti-democratic steps."
+    },
+    {
+      "start": 112.0,
+      "end": 117.0,
+      "local": {
+        "script": "પત્રકારની અટકાયત પાછળ ડીએમનો વ્યક્તિગત અને દૂષિત પૂર્વાગ્રહ જવાબદાર હતો.",
+        "romanized": "Patrakar ni atkayat pachhal DM no vyaktigat ane dushit purvagrah javabdar hato."
+      },
+      "english": "The DM's personal and malicious prejudice was responsible for the journalist's detention."
+    },
+    {
+      "start": 117.5,
+      "end": 125.0,
+      "local": {
+        "script": "ખાસ કરીને પત્રકારની ડાબેરી, ઉદારવાદી અને શ્રમિક તરફી વિચારધારા પ્રત્યેની નારાજગી અટકાયતના આદેશમાં દેખાઈ આવે છે.",
+        "romanized": "Khas karine patrakar ni daberi, udarvadi ane shramik tarfi vichardhara pratyeni narajgi atkayat na adesh ma dekhai ave che."
+      },
+      "english": "Especially the resentment towards the journalist's leftist, liberal, and pro-worker ideology is visible in the detention order."
+    },
+    {
+      "start": 126.0,
+      "end": 132.5,
+      "local": {
+        "script": "કોર્ટે તો ત્યાં સુધી કહ્યું કે અટકાયતના આદેશમાં ડીએમની વિકૃત અને સરમુખત્યારશાહી માનસિકતા છતી થાય છે.",
+        "romanized": "Court e to tya sudhi kahyu ke atkayat na adesh ma DM ni vikrut ane sarmukhtyarshahi mansikta chhati thay che."
+      },
+      "english": "The court even went so far as to say that the DM's distorted and dictatorial mentality is exposed in the detention order."
+    },
+    {
+      "start": 133.0,
+      "end": 139.5,
+      "local": {
+        "script": "હવે હાઈકોર્ટે ઉત્તર પ્રદેશ સરકારને મેધા રૂપમ પાસેથી એનએસએ હેઠળ અટકાયતનો આદેશ આપવાની સત્તા પાછી ખેંચવાનો.",
+        "romanized": "Have high court e Uttar Pradesh sarkar ne Medha Rupam pase thi NSA hethal atkayat no adesh apvani satta pachi khechvano."
+      },
+      "english": "Now the High Court has ordered the Uttar Pradesh government to withdraw the power to issue detention orders under the NSA from Medha Rupam."
+    },
+    {
+      "start": 140.0,
+      "end": 145.0,
+      "local": {
+        "script": "અને આ પત્રકારને 30 દિવસની અંદર 10 લાખ રૂપિયાનું વળતર ચૂકવવાનો આદેશ અપાયો છે, જવાબદાર અધિકારીઓના પગારમાંથી.",
+        "romanized": "Ane aa patrakar ne 30 divas ni andar 10 lakh rupiya nu valtar chukvano adesh apayo che, javabdar adhikario na pagar mathi."
+      },
+      "english": "And this journalist has been ordered to be paid a compensation of 10 lakh rupees within 30 days, from the salaries of the responsible officials."
+    },
+    {
+      "start": 146.0,
+      "end": 155.0,
+      "local": {
+        "script": "સૌથી મોટો સવાલ એ છે કે જો કોઈ અધિકારીની એક સામાન્ય નાગરિકની આઝાદી છીનવી લેવા માટે માત્ર પોતાની ધારણા જ પૂરતી લાગવા માંડે.",
+        "romanized": "Sauthi moto saval e che ke jo koi adhikari ni ek samanya nagarik ni azadi chhinvi leva mate matra potani dharna j purti lagva mande."
+      },
+      "english": "The biggest question is, if for an official, just their own assumption starts to seem enough to snatch away a common citizen's freedom."
+    },
+    {
+      "start": 156.0,
+      "end": 159.5,
+      "local": {
+        "script": "તો પછી સામાન્ય નાગરિક પોતાની આઝાદીની રક્ષા કોની પાસે કરશે?",
+        "romanized": "To pachi samanya nagarik potani azadi ni raksha koni pase karshe?"
+      },
+      "english": "Then who will the common citizen protect their freedom from?"
+    }
+  ],
+  "vocabulary": [
+    {
+      "local": "નમસ્કારમ",
+      "romanized": "Namaskaram",
+      "english": "Greetings"
+    },
+    {
+      "local": "અધિકારી",
+      "romanized": "Adhikari",
+      "english": "Official"
+    },
+    {
+      "local": "સત્તા",
+      "romanized": "Satta",
+      "english": "Power"
+    },
+    {
+      "local": "વહીવટી",
+      "romanized": "Vahivati",
+      "english": "Administrative"
+    },
+    {
+      "local": "પોલીસ",
+      "romanized": "Police",
+      "english": "Police"
+    },
+    {
+      "local": "કાયદાનું પાલન",
+      "romanized": "Kaydanu palan",
+      "english": "Enforce the law"
+    },
+    {
+      "local": "બેફામ",
+      "romanized": "Befam",
+      "english": "Reckless"
+    },
+    {
+      "local": "અવાજ દબાવી દે",
+      "romanized": "Avaj dabavi de",
+      "english": "Suppress voice"
+    },
+    {
+      "local": "જનતાની સેવા",
+      "romanized": "Jantani seva",
+      "english": "Public service"
+    },
+    {
+      "local": "અભિગમ",
+      "romanized": "Abhigam",
+      "english": "Approach"
+    },
+    {
+      "local": "પરીક્ષાઓ",
+      "romanized": "Parikshao",
+      "english": "Exams"
+    },
+    {
+      "local": "પબ્લિક સર્વિસ કમિશન",
+      "romanized": "Public service commission",
+      "english": "Public Service Commission"
+    },
+    {
+      "local": "જાહેર સેવા આયોગ",
+      "romanized": "Jaher seva ayog",
+      "english": "Public Service Commission"
+    },
+    {
+      "local": "નિરંકુશતા",
+      "romanized": "Nirankushta",
+      "english": "Tyranny"
+    },
+    {
+      "local": "ખુરશી",
+      "romanized": "Khursi",
+      "english": "Chair"
+    },
+    {
+      "local": "અંગત વિચારધારા",
+      "romanized": "Angat vichardhara",
+      "english": "Personal ideology"
+    },
+    {
+      "local": "પસંદ અને નાપસંદ",
+      "romanized": "Pasand ane napasand",
+      "english": "Likes and dislikes"
+    },
+    {
+      "local": "સરકારી આદેશ",
+      "romanized": "Sarkari adesh",
+      "english": "Government order"
+    },
+    {
+      "local": "રાજકીય પક્ષ",
+      "romanized": "Rajkiya paksh",
+      "english": "Political party"
+    },
+    {
+      "local": "અલાહાબાદ હાઈકોર્ટ",
+      "romanized": "Allahabad high court",
+      "english": "Allahabad High Court"
+    },
+    {
+      "local": "ચુકાદો",
+      "romanized": "Chukado",
+      "english": "Verdict"
+    },
+    {
+      "local": "જિલ્લા મેજિસ્ટ્રેટ",
+      "romanized": "Jilla magistrate",
+      "english": "District Magistrate"
+    },
+    {
+      "local": "પત્રકાર",
+      "romanized": "Patrakar",
+      "english": "Journalist"
+    },
+    {
+      "local": "શ્રમિકો",
+      "romanized": "Shramiko",
+      "english": "Workers"
+    },
+    {
+      "local": "વિરોધ પ્રદર્શન",
+      "romanized": "Virodh pradarshan",
+      "english": "Protest"
+    },
+    {
+      "local": "એનએસએ",
+      "romanized": "NSA",
+      "english": "NSA"
+    },
+    {
+      "local": "નેશનલ સિક્યોરિટી એક્ટ",
+      "romanized": "National Security Act",
+      "english": "National Security Act"
+    },
+    {
+      "local": "રાષ્ટ્રીય સુરક્ષા કાયદા",
+      "romanized": "Rashtriya suraksha kayda",
+      "english": "National Security Law"
+    },
+    {
+      "local": "અટકાયત",
+      "romanized": "Atkayat",
+      "english": "Detention"
+    },
+    {
+      "local": "આરોપ",
+      "romanized": "Arop",
+      "english": "Accusation"
+    },
+    {
+      "local": "અશાંતિ",
+      "romanized": "Ashanti",
+      "english": "Unrest"
+    },
+    {
+      "local": "રદ",
+      "romanized": "Rad",
+      "english": "Quashed"
+    },
+    {
+      "local": "હાઉ ડેમોક્રેસીસ ડાય",
+      "romanized": "How Democracies Die",
+      "english": "How Democracies Die"
+    },
+    {
+      "local": "લોકતંત્ર",
+      "romanized": "Loktantra",
+      "english": "Democracy"
+    },
+    {
+      "local": "પુસ્તક",
+      "romanized": "Pustak",
+      "english": "Book"
+    },
+    {
+      "local": "કોટ",
+      "romanized": "Quote",
+      "english": "Quote"
+    },
+    {
+      "local": "લોકશાહી",
+      "romanized": "Lokshahi",
+      "english": "Democracy"
+    },
+    {
+      "local": "વડંબના",
+      "romanized": "Vadambana",
+      "english": "Irony"
+    },
+    {
+      "local": "રક્ષા",
+      "romanized": "Raksha",
+      "english": "Protection"
+    },
+    {
+      "local": "નબળી",
+      "romanized": "Nabli",
+      "english": "Weakened"
+    },
+    {
+      "local": "સરમુખત્યાર",
+      "romanized": "Sarmukhtyar",
+      "english": "Dictator"
+    },
+    {
+      "local": "આર્થિક કટોકટી",
+      "romanized": "Arthik katokati",
+      "english": "Economic crisis"
+    },
+    {
+      "local": "કુદરતી આપત્તો",
+      "romanized": "Kudrati aapatto",
+      "english": "Natural disasters"
+    },
+    {
+      "local": "સુરક્ષાના જોખમો",
+      "romanized": "Suraksha na jokhamo",
+      "english": "Security risks"
+    },
+    {
+      "local": "લોકશાહી વિરોધી પગલાં",
+      "romanized": "Lokshahi virodhi pagla",
+      "english": "Anti-democratic steps"
+    },
+    {
+      "local": "બહાના",
+      "romanized": "Bahana",
+      "english": "Excuses"
+    },
+    {
+      "local": "વ્યક્તિગત",
+      "romanized": "Vyaktigat",
+      "english": "Personal"
+    },
+    {
+      "local": "દૂષિત પૂર્વાગ્રહ",
+      "romanized": "Dushit purvagrah",
+      "english": "Malicious prejudice"
+    },
+    {
+      "local": "ડાબેરી",
+      "romanized": "Daberi",
+      "english": "Leftist"
+    },
+    {
+      "local": "ઉદારવાદી",
+      "romanized": "Udarvadi",
+      "english": "Liberal"
+    },
+    {
+      "local": "શ્રમિક તરફી",
+      "romanized": "Shramik tarfi",
+      "english": "Pro-worker"
+    },
+    {
+      "local": "નારાજગી",
+      "romanized": "Narajgi",
+      "english": "Resentment"
+    },
+    {
+      "local": "વિકૃત",
+      "romanized": "Vikrut",
+      "english": "Distorted"
+    },
+    {
+      "local": "સરમુખત્યારશાહી માનસિકતા",
+      "romanized": "Sarmukhtyarshahi mansikta",
+      "english": "Dictatorial mentality"
+    },
+    {
+      "local": "ઉત્તર પ્રદેશ સરકાર",
+      "romanized": "Uttar Pradesh sarkar",
+      "english": "Uttar Pradesh government"
+    },
+    {
+      "local": "સત્તા પાછી ખેંચવાનો",
+      "romanized": "Satta pachi khechvano",
+      "english": "Withdraw power"
+    },
+    {
+      "local": "વળતર",
+      "romanized": "Valtar",
+      "english": "Compensation"
+    },
+    {
+      "local": "પગાર",
+      "romanized": "Pagar",
+      "english": "Salary"
+    },
+    {
+      "local": "સામાન્ય નાગરિક",
+      "romanized": "Samanya nagarik",
+      "english": "Common citizen"
+    },
+    {
+      "local": "આઝાદી",
+      "romanized": "Azadi",
+      "english": "Freedom"
+    },
+    {
+      "local": "ધારણા",
+      "romanized": "Dharna",
+      "english": "Assumption"
+    }
+  ]
+}

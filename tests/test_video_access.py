@@ -1,8 +1,10 @@
+import base64
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urlencode
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
@@ -40,11 +42,16 @@ class VideoAccessTests(unittest.TestCase):
 
         self.assertEqual(response["video"]["duration"], 12.5)
 
-    def test_lists_processed_reel_metadata_and_thumbnail(self) -> None:
+    def test_lists_user_reels_with_processing_flags_and_thumbnail(self) -> None:
         user = SimpleNamespace(id=uuid4())
         db = Mock()
         db.scalars.return_value.all.return_value = [
-            SimpleNamespace(shortcode="Abc123", language="Kannada")
+            SimpleNamespace(
+                shortcode="Abc123",
+                language="Kannada",
+                is_stored=True,
+                is_processed=False,
+            )
         ]
 
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -67,29 +74,34 @@ class VideoAccessTests(unittest.TestCase):
                 "app.api.video_routes.settings",
                 SimpleNamespace(video_storage_path=Path(temp_dir)),
             ), patch(
+                "app.services.media_service.settings",
+                SimpleNamespace(video_storage_path=Path(temp_dir)),
+            ), patch(
                 "app.services.video_service.settings",
                 SimpleNamespace(video_storage_path=Path(temp_dir)),
             ):
                 response = get_processed_reels(user, db)
 
         query = str(db.scalars.call_args.args[0].compile(dialect=sqlite.dialect()))
-        self.assertIn("videos.is_stored IS 1", query)
-        self.assertIn("videos.is_processed IS 1", query)
+        self.assertNotIn("videos.is_stored IS 1", query)
+        self.assertNotIn("videos.is_processed IS 1", query)
+        actual_reel = dict(response["reels"][0])
+        thumbnail_url = actual_reel.pop("thumbnail_url")
         self.assertEqual(
-            response,
+            actual_reel,
             {
-                "reels": [
-                    {
-                        "shortcode": "Abc123",
-                        "description": "Reel description",
-                        "channel": "creator",
-                        "like_count": 123,
-                        "duration": 12.5,
-                        "language": "Kannada",
-                        "thumbnail_url": "/videos/thumbnails/Abc123",
-                    }
-                ]
+                "shortcode": "Abc123",
+                "description": "Reel description",
+                "channel": "creator",
+                "like_count": 123,
+                "duration": 12.5,
+                "language": "Kannada",
+                "is_stored": True,
+                "is_processed": False,
             },
+        )
+        self.assertTrue(
+            thumbnail_url.endswith("/videos/thumbnails/Abc123")
         )
 
     def test_returns_empty_list_when_user_has_no_processed_reels(self) -> None:
@@ -105,17 +117,73 @@ class VideoAccessTests(unittest.TestCase):
         user = SimpleNamespace(id=uuid4())
         db = Mock()
         db.scalars.return_value.all.return_value = [
-            SimpleNamespace(shortcode="Abc123", language="Kannada")
+            SimpleNamespace(
+                shortcode="Abc123",
+                language="Kannada",
+                is_stored=True,
+                is_processed=True,
+            )
         ]
 
         with patch(
             "app.api.video_routes._read_reel_info",
             return_value={"duration": 12.5},
         ), patch(
+            "app.api.video_routes.MediaService.get_reel_duration_seconds",
+            return_value=12.5,
+        ), patch(
             "app.api.video_routes.find_video_thumbnail",
             return_value=None,
         ):
             response = get_processed_reels(user, db)
+
+        self.assertEqual(response["reels"][0]["duration"], 12.5)
+
+    def test_lists_duration_from_encoded_stream_metadata(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalars.return_value.all.return_value = [
+            SimpleNamespace(
+                shortcode="Abc123",
+                language="Kannada",
+                is_stored=True,
+                is_processed=True,
+            )
+        ]
+        stream_metadata = base64.urlsafe_b64encode(
+            json.dumps({"duration_s": 12.5}).encode("utf-8")
+        ).decode("ascii").rstrip("=")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            reel_dir = Path(temp_dir) / "Abc123"
+            reel_dir.mkdir()
+            (reel_dir / "Abc123.info.json").write_text(
+                json.dumps(
+                    {
+                        "formats": [
+                            {
+                                "url": (
+                                    "https://cdn.example/video.mp4?"
+                                    f"{urlencode({'efg': stream_metadata})}"
+                                )
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with patch(
+                "app.api.video_routes.settings",
+                SimpleNamespace(video_storage_path=Path(temp_dir)),
+            ), patch(
+                "app.services.media_service.settings",
+                SimpleNamespace(video_storage_path=Path(temp_dir)),
+            ), patch(
+                "app.api.video_routes.find_video_thumbnail",
+                return_value=None,
+            ):
+                response = get_processed_reels(user, db)
 
         self.assertEqual(response["reels"][0]["duration"], 12.5)
 
@@ -201,6 +269,24 @@ class VideoAccessTests(unittest.TestCase):
             serve_video_thumbnail("Abc123", user, db)
 
         self.assertEqual(error.exception.status_code, 403)
+
+    def test_returns_thumbnail_for_stored_reel_not_yet_processed(self) -> None:
+        user = SimpleNamespace(id=uuid4())
+        db = Mock()
+        db.scalar.return_value = uuid4()
+        thumbnail_response = object()
+
+        with patch(
+            "app.api.video_routes.get_video_thumbnail",
+            return_value=thumbnail_response,
+        ) as get_thumbnail:
+            response = serve_video_thumbnail("Abc123", user, db)
+
+        query = str(db.scalar.call_args.args[0].compile(dialect=sqlite.dialect()))
+        self.assertIn("videos.is_stored IS 1", query)
+        self.assertNotIn("videos.is_processed IS 1", query)
+        self.assertIs(response, thumbnail_response)
+        get_thumbnail.assert_called_once_with("Abc123")
 
     def test_returns_llm_output_for_reel_processed_by_user(self) -> None:
         shortcode = "Abc123"

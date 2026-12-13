@@ -21,7 +21,7 @@ from app.config import settings
 
 
 logger = logging.getLogger(__name__)
-MODEL_NAME = "gemini-3.8-flash"
+MODEL_NAME = "gemini-3.1-flash-lite"
 SHORTCODE_PATTERN = re.compile(r"[A-Za-z0-9_-]+")
 
 

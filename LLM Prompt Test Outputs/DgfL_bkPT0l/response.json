@@ -1,0 +1,220 @@
+{
+  "video": {
+    "language": "Kannada",
+    "duration": 34.0
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "local": {
+        "script": "ಭಾರತದ ಇತಿಹಾಸದಲ್ಲಿ ತನ್ನ ಶೌರ್ಯದಿಂದಲೇ ಸಾಮ್ರಾಜ್ಯವೊಂದರ ಗುರುತನ್ನು ಬದಲಿಸಿದ ರಾಜನೊಬ್ಬನಿದ್ದ.",
+        "romanized": "Bharathada ithihasadalli thanna shouryadindhale samrajyavondara guruthanu badalisida rajanobbanidda."
+      },
+      "english": "In the history of India, there was a king who changed the identity of an empire with his bravery."
+    },
+    {
+      "start": 7.0,
+      "end": 9.0,
+      "local": {
+        "script": "ಇಮ್ಮಡಿ ಪುಲಿಕೇಶಿ.",
+        "romanized": "Immadi Pulikeshi."
+      },
+      "english": "Immadi Pulikeshi."
+    },
+    {
+      "start": 10.0,
+      "end": 20.0,
+      "local": {
+        "script": "ಏಳನೇ ಶತಮಾನದಲ್ಲೇ ನೂರಾರು ಹಡಗುಗಳ ಬೃಹತ್ ನೌಕಾಪಡೆಯನ್ನು ಮುನ್ನಡೆಸಿ, ದಕ್ಷಿಣ ಭಾರತದ ಬಹುಭಾಗವನ್ನು ತನ್ನ ಆಳ್ವಿಕೆಗೆ ಒಳಪಡಿಸಿದ ಈ ಮಹಾರಾಜ,",
+        "romanized": "Elane shatamanadalle nooraru hadagugala bruhath naukapadeyannu munnadesi, dakshina bharathada bahubhagavannu thanna aalvikege olapadisida ee maharaja,"
+      },
+      "english": "In the 7th century itself, leading a massive naval fleet of hundreds of ships, this great king who brought a large part of South India under his rule,"
+    },
+    {
+      "start": 20.0,
+      "end": 26.0,
+      "local": {
+        "script": "ಅಂದಿನ ಚಾಲುಕ್ಯ ಸಾಮ್ರಾಜ್ಯದ ಶಕ್ತಿ, ಸಾಮರ್ಥ್ಯ ಮತ್ತು ವೈಭವದ ಪ್ರತೀಕ.",
+        "romanized": "Andina Chalukya samrajyada shakthi, samarthya mattu vaibhavada pratheeka."
+      },
+      "english": "is the symbol of the power, capability, and glory of the then Chalukya Empire."
+    },
+    {
+      "start": 26.0,
+      "end": 33.0,
+      "local": {
+        "script": "ಅವರ ಅಪ್ರತಿಮ ಸಾಧನೆಗಳನ್ನು ಸ್ಮರಿಸುತ್ತಾ ಮಹಾನ್ ಸಾಮ್ರಾಟ ಇಮ್ಮಡಿ ಪುಲಿಕೇಶಿಯ ಜಯಂತಿಯ ಶುಭಾಶಯಗಳು.",
+        "romanized": "Avara aprathima sadhanegalannu smarisutha mahan samrata Immadi Pulikeshiya jayanthiya shubhashayagalu."
+      },
+      "english": "Remembering his unparalleled achievements, best wishes for the birth anniversary of the great emperor Immadi Pulikeshi."
+    }
+  ],
+  "vocabulary": [
+    {
+      "local": "ಭಾರತದ ಇತಿಹಾಸದಲ್ಲಿ",
+      "romanized": "Bharathada ithihasadalli",
+      "english": "in the history of India"
+    },
+    {
+      "local": "ತನ್ನ",
+      "romanized": "thanna",
+      "english": "his"
+    },
+    {
+      "local": "ಶೌರ್ಯದಿಂದಲೇ",
+      "romanized": "shouryadindhale",
+      "english": "with bravery itself"
+    },
+    {
+      "local": "ಸಾಮ್ರಾಜ್ಯವೊಂದರ",
+      "romanized": "samrajyavondara",
+      "english": "of an empire"
+    },
+    {
+      "local": "ಗುರುತನ್ನು",
+      "romanized": "guruthanu",
+      "english": "identity"
+    },
+    {
+      "local": "ಬದಲಿಸಿದ",
+      "romanized": "badalisida",
+      "english": "changed"
+    },
+    {
+      "local": "ರಾಜನೊಬ್ಬನಿದ್ದ",
+      "romanized": "rajanobbanidda",
+      "english": "there was a king"
+    },
+    {
+      "local": "ಇಮ್ಮಡಿ ಪುಲಿಕೇಶಿ",
+      "romanized": "Immadi Pulikeshi",
+      "english": "Immadi Pulikeshi"
+    },
+    {
+      "local": "ಏಳನೇ ಶತಮಾನದಲ್ಲೇ",
+      "romanized": "Elane shatamanadalle",
+      "english": "in the 7th century itself"
+    },
+    {
+      "local": "ನೂರಾರು",
+      "romanized": "nooraru",
+      "english": "hundreds of"
+    },
+    {
+      "local": "ಹಡಗುಗಳ",
+      "romanized": "hadagugala",
+      "english": "ships"
+    },
+    {
+      "local": "ಬೃಹತ್",
+      "romanized": "bruhath",
+      "english": "massive"
+    },
+    {
+      "local": "ನೌಕಾಪಡೆಯನ್ನು",
+      "romanized": "naukapadeyannu",
+      "english": "naval fleet"
+    },
+    {
+      "local": "ಮುನ್ನಡೆಸಿ",
+      "romanized": "munnadesi",
+      "english": "leading"
+    },
+    {
+      "local": "ದಕ್ಷಿಣ ಭಾರತದ",
+      "romanized": "dakshina bharathada",
+      "english": "of South India"
+    },
+    {
+      "local": "ಬಹುಭಾಗವನ್ನು",
+      "romanized": "bahubhagavannu",
+      "english": "a large part"
+    },
+    {
+      "local": "ತನ್ನ ಆಳ್ವಿಕೆಗೆ",
+      "romanized": "thanna aalvikege",
+      "english": "under his rule"
+    },
+    {
+      "local": "ಒಳಪಡಿಸಿದ",
+      "romanized": "olapadisida",
+      "english": "brought under"
+    },
+    {
+      "local": "ಈ ಮಹಾರಾಜ",
+      "romanized": "ee maharaja",
+      "english": "this great king"
+    },
+    {
+      "local": "ಅಂದಿನ",
+      "romanized": "andina",
+      "english": "the then"
+    },
+    {
+      "local": "ಚಾಲುಕ್ಯ ಸಾಮ್ರಾಜ್ಯದ",
+      "romanized": "Chalukya samrajyada",
+      "english": "of the Chalukya Empire"
+    },
+    {
+      "local": "ಶಕ್ತಿ",
+      "romanized": "shakthi",
+      "english": "power"
+    },
+    {
+      "local": "ಸಾಮರ್ಥ್ಯ",
+      "romanized": "samarthya",
+      "english": "capability"
+    },
+    {
+      "local": "ಮತ್ತು",
+      "romanized": "mattu",
+      "english": "and"
+    },
+    {
+      "local": "ವೈಭವದ",
+      "romanized": "vaibhavada",
+      "english": "of glory"
+    },
+    {
+      "local": "ಪ್ರತೀಕ",
+      "romanized": "pratheeka",
+      "english": "symbol"
+    },
+    {
+      "local": "ಅವರ",
+      "romanized": "avara",
+      "english": "his"
+    },
+    {
+      "local": "ಅಪ್ರತಿಮ",
+      "romanized": "aprathima",
+      "english": "unparalleled"
+    },
+    {
+      "local": "ಸಾಧನೆಗಳನ್ನು",
+      "romanized": "sadhanegalannu",
+      "english": "achievements"
+    },
+    {
+      "local": "ಸ್ಮರಿಸುತ್ತಾ",
+      "romanized": "smarisutha",
+      "english": "remembering"
+    },
+    {
+      "local": "ಮಹಾನ್ ಸಾಮ್ರಾಟ",
+      "romanized": "mahan samrata",
+      "english": "great emperor"
+    },
+    {
+      "local": "ಜಯಂತಿಯ",
+      "romanized": "jayanthiya",
+      "english": "birth anniversary"
+    },
+    {
+      "local": "ಶುಭಾಶಯಗಳು",
+      "romanized": "shubhashayagalu",
+      "english": "best wishes"
+    }
+  ]
+}

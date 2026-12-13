@@ -1,5 +1,4 @@
 import json
-import math
 import re
 from pathlib import Path
 from typing import Annotated
@@ -17,6 +16,7 @@ from app.database import get_db
 from app.models.user import User
 from app.models.user_video import UserVideo
 from app.models.video import Video
+from app.services.media_service import MediaService
 from app.services.video_service import (
     find_video_thumbnail,
     get_video,
@@ -73,6 +73,30 @@ def _require_video_access(db: Session, user: User, shortcode: str) -> None:
         )
 
 
+def _require_stored_video_access(
+    db: Session,
+    user: User,
+    shortcode: str,
+) -> None:
+    access = db.scalar(
+        select(UserVideo.video_id)
+        .join(Video, Video.id == UserVideo.video_id)
+        .where(
+            UserVideo.user_id == user.id,
+            Video.shortcode == shortcode,
+            Video.is_stored.is_(True),
+        )
+    )
+    if access is None:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "reel_not_stored",
+                "message": "This reel has not been downloaded for the authenticated user.",
+            },
+        )
+
+
 def _read_reel_info(shortcode: str) -> dict[str, object]:
     if not re.fullmatch(r"[A-Za-z0-9_-]+", shortcode):
         raise HTTPException(
@@ -122,18 +146,6 @@ def _read_reel_info(shortcode: str) -> dict[str, object]:
     return info
 
 
-def _read_video_duration(info: dict[str, object]) -> float | None:
-    duration = info.get("duration")
-    if (
-        isinstance(duration, (int, float))
-        and not isinstance(duration, bool)
-        and math.isfinite(duration)
-        and duration >= 0
-    ):
-        return float(duration)
-    return None
-
-
 @router.get("/processed-reels")
 def get_processed_reels(
     user: Annotated[User, Depends(require_registered_user)],
@@ -144,12 +156,11 @@ def get_processed_reels(
         .join(UserVideo, UserVideo.video_id == Video.id)
         .where(
             UserVideo.user_id == user.id,
-            Video.is_stored.is_(True),
-            Video.is_processed.is_(True),
         )
         .order_by(Video.shortcode)
     ).all()
     reels = []
+    media_service = MediaService()
     for video in videos:
         info = _read_reel_info(video.shortcode)
         try:
@@ -182,10 +193,14 @@ def get_processed_reels(
                     and not isinstance(info.get("like_count"), bool)
                     else None
                 ),
-                "duration": _read_video_duration(info),
+                "duration": media_service.get_reel_duration_seconds(
+                    video.shortcode
+                ),
                 "language": video.language,
+                "is_stored": video.is_stored,
+                "is_processed": video.is_processed,
                 "thumbnail_url": (
-                    f"https://showy-defendant-speller.ngrok-free.dev/videos/thumbnails/{video.shortcode}"
+                    f"https://earflap-dawdler-quail.ngrok-free.dev/videos/thumbnails/{video.shortcode}"
                     if thumbnail_path is not None
                     else None
                 ),
@@ -245,7 +260,7 @@ def serve_video_thumbnail(
                 "message": "Invalid reel shortcode.",
             },
         )
-    _require_video_access(db, user, shortcode)
+    _require_stored_video_access(db, user, shortcode)
     return get_video_thumbnail(shortcode)
 
 

@@ -8,7 +8,7 @@ from app.services.llm_translation_service import GeminiTranslationService, PROMP
 
 
 SHORTCODE_PATTERN = re.compile(r"[A-Za-z0-9_-]+")
-SHORTCODE = "Dd3Jc_7xKfT"
+SHORTCODE = "Dg1bKCGCPSy"
 USER_ID = "standalone-test-user"
 OUTPUT_DIRECTORY = settings.backend_root / "LLM Prompt Test Outputs"
 
